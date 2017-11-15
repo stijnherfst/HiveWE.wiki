@@ -184,16 +184,16 @@ This will work for any combination of texture tiles. Now in the example we calcu
 	std::set<Corner> set({ topL, topR, bottomL, bottomR });
 
 	Corner first = *set.begin();
-	tileVariations.push_back({ get_tile_variation(first), first.ground_texture });
+	tileVariations.push_back({ get_tile_variation(first), first });
 	set.erase(set.begin());
 
 	std::bitset<4> index;
 	for (auto&& corner : set) {
 		int texture = corner.ground_texture;
-		index[0] = bottomR.ground_texture == texture;
-		index[1] = bottomL.ground_texture == texture;
-		index[2] = topR.ground_texture == texture;
-		index[3] = topL.ground_texture == texture;
+		index[0] = bottomR == texture;
+		index[1] = bottomL == texture;
+		index[2] = topR == texture;
+		index[3] = topL == texture;
 
 		tileVariations.push_back({ index.to_ulong(), texture });
 	}
