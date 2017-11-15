@@ -145,10 +145,57 @@ The layer height is changed when using cliffs.
 A reference implementation in C++ is available [here](https://github.com/stijnherfst/HiveWE/blob/master/HiveWE/Terrain.cpp) and a Javascript implementation [here](https://github.com/flowtsohg/mdx-m3-viewer/tree/master/src/viewer/handlers/w3x).
 ### Textures
 #### Ground Textures
-Ground Textures are either square or extended. Extended textures have extra variations for the "full" tile to reduce the amount of repetition when you have big patches of a single tile. Left you see a non extended and right an extended texture.  
+Ground Textures are either square or extended. Extended textures have extra variations for the "full" tile to reduce the amount of repetition when you have big patches of a single tile. Here you see a square (non extended) and square texture.  
 ![Non extended texture](http://g2f.nl/0jjp6uk) ![Extended texture](http://g2f.nl/0mn95zq)  
 The ground_variation data in the tilepoints determines which of the variations to use. When the texture is square it will be either the top left variation or the bottom right variation. If the texture is extended then one of the variations from the extended part is chosen in the following order:  
 ![Dirt Numbered](http://g2f.nl/0odnxad)  
 
-As you may have noticed the square texture and the left part of the extended texture have all kinds of variations for different texture combinations. Based on how many tilepoints in a tile share the same texture a variation is chosen 
+As you may have noticed the square texture and the left part of the extended texture have all kinds of variations for different texture combinations. Based on how many tilepoints in a tile share the same texture a variation is chosen. This is done for every texture that the tilepoints of that tile have. Let's take an example where the bottom left, top left and top right are all dirt and only the bottom right is grass.  
+![Example Tile](http://g2f.nl/0nlnf18)  
+Now there is a nice formula to figure out which variation we need to pick. It requires that we number all the variations from 0 to 15 (just like we did with the extended variations). Then for every different texture in the tile (in this case dirt and grass) we make a bitstring (a sequence of 0's and 1's) and convert that to a number. Here is an example:  
+You will have to do this from the lowest ground_texture number to the highest since tiles can overlap eachother, thus we do dirt first.  
 
+	1   1  
+	1   0  
+
+We then place the top row in front of the bottom row which produces:  
+
+	1 1 1 0  
+
+Which if we convert it from binary to a number gives us 14 which is the following variation:  
+![Dirt Variation 14](http://g2f.nl/0l11gax)  
+Now we repeat this for the grass texture: 
+ 
+	0   0
+	0   1
+
+Place the top row in front of the bottom row.  
+
+	0 0 0 1  
+
+Which converted from binary is the number 1 which is the following variation:  
+![Grass Variation 1](http://g2f.nl/0k4nji6)  
+And finally if we combine the two we get:  
+![Combined Tile](http://g2f.nl/09cnrow)  
+
+This will work for any combination of texture tiles. Now in the example we calculated what dirt should be, but in reality the lowest ground_texture number is always the full tile since it always gets placed on the bottom. Here is an example implementation bit in C++.  
+	std::vector<std::tuple<int, int>> tileVariations;
+	std::set<Corner> set({ topL, topR, bottomL, bottomR });
+
+	Corner first = *set.begin();
+	tileVariations.push_back({ get_tile_variation(first), first.ground_texture });
+	set.erase(set.begin());
+
+	std::bitset<4> index;
+	for (auto&& corner : set) {
+		int texture = corner.ground_texture;
+		index[0] = bottomR.ground_texture == texture;
+		index[1] = bottomL.ground_texture == texture;
+		index[2] = topR.ground_texture == texture;
+		index[3] = topL.ground_texture == texture;
+
+		tileVariations.push_back({ index.to_ulong(), texture });
+	}
+
+What the code does is first get all the unique textures used by the four corners and sort them from lowest to highest (this is what the std::set does automatically). Then we take out the smallest ground_texture number and we add this to our vector (basically an array/list). After that we repeat the aforementioned process for every remaining texture.  
+> Note: In C++ true is implicitly converted to 1 and false to 0
