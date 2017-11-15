@@ -14,7 +14,7 @@ Here is the file format:
 	char[4][b] 	Cliff tilesets IDs (cliff tilesets table)
 	int32		Width of the map + 1 = Mx
 	int32		Height of the map + 1 = My
-	float		Horizontap center offset of the map
+	float		Horizontal center offset of the map
 	float		Vertical center offset of the map
 
 Then width * height tilepoints, each 7 bytes long:
@@ -23,8 +23,8 @@ Then width * height tilepoints, each 7 bytes long:
 	int16		water_height + boundary_flag
 	4bits		flags
 	4bits		ground_texture
-	4bits		ground_variation
-	4bits		cliff_variation
+	5bits		ground_variation
+	3bits		cliff_variation
 	4bits		cliff_texture
 	4bits		layer_height
 
@@ -129,10 +129,10 @@ Flags values (shown as big endian):
 	4bits		ground_texture
 Which ground textures is used (dirt, grass, rock, etc...). This refers to one of the ground tilesets discussed earlier.
 
-	4bits		ground_variation
+	5bits		ground_variation
 Which variation of the texture to use (bones, holes, etc...). This is to reduce the amount of repetition.
 
-	4bits		cliff_variation
+	3bits		cliff_variation
 ? (Which model to use? Values seen are 0, 1, 2)
 
 	4bits		cliff_texture
