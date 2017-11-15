@@ -146,7 +146,7 @@ The layer height is changed when using cliffs.
 A reference implementation in C++ is available [here](https://github.com/stijnherfst/HiveWE/blob/master/HiveWE/Terrain.cpp) and a Javascript implementation [here](https://github.com/flowtsohg/mdx-m3-viewer/tree/master/src/viewer/handlers/w3x).
 ### Textures
 #### Ground Textures
-Ground Textures are either square or extended. Extended textures have extra variations for the "full" tile to reduce the amount of repetition when you have big patches of a single tile. Here you see a square (non extended) and square texture.  
+Ground Textures are either square or extended. Extended textures have extra variations for the "full" tile to reduce the amount of repetition when you have big patches of a single tile. Here you see a square (non extended) and extended texture.  
 ![Non extended texture](http://g2f.nl/0jjp6uk) ![Extended texture](http://g2f.nl/0mn95zq)  
 The ground_variation data in the tilepoints determines which of the variations to use. When the texture is square it will be either the top left variation or the bottom right variation. If the texture is extended then one of the variations from the extended part is chosen in the following order:  
 ![Dirt Numbered](http://g2f.nl/0odnxad)  
