@@ -179,6 +179,7 @@ And finally if we combine the two we get:
 ![Combined Tile](http://g2f.nl/09cnrow)  
 
 This will work for any combination of texture tiles. Now in the example we calculated what dirt should be, but in reality the lowest ground_texture number is always the full tile since it always gets placed on the bottom. Here is an example implementation bit in C++.  
+
 	std::vector<std::tuple<int, int>> tileVariations;
 	std::set<Corner> set({ topL, topR, bottomL, bottomR });
 
