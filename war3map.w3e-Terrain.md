@@ -100,9 +100,10 @@ where:
 ### Tilepoint
 
 	int16		ground_height
-Minimum height (-16384)  
+Minimum height (-8192)  
 Normal height (ground level 0)  
-Maximum height (+16383)  
+Maximum height (+8192)
+The last two bits are unused.  
 
 The tilepoint "final height" you see on the WE is given by:  
 > (ground_height - 0x2000 + (layer - 2) * 0x0200) / 4  
