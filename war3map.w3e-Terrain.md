@@ -188,8 +188,7 @@ This will work for any combination of texture tiles. Now in the example we calcu
 	set.erase(set.begin());
 
 	std::bitset<4> index;
-	for (auto&& corner : set) {
-		int texture = corner.ground_texture;
+	for (auto&& texture : set) {
 		index[0] = bottomR == texture;
 		index[1] = bottomL == texture;
 		index[2] = topR == texture;
