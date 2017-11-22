@@ -70,7 +70,7 @@ A list of strings of size 4. Example: "Ldrt" stands for "Lordaeron Summer Dirt"
 Refer to "TerrainArt\Terrain.slk" located in War3.mpq or War3x.mpq for more details.
 
 	int32		Amount 'b' of cliff tilesets used (Maximum is 16)
-Indicates how many cliff textures there are. The maximum is 16 since a tilepoint only allocates 4 bits and thus can save only 16 different values.
+Indicates how many cliff textures there are. There is no maximum except that a tilepoint only allocates 4 bits and thus can save only 16 different values and thus only the first 16 textures are usable.
 
 	char[4][b] 	Cliff tilesets IDs (cliff tilesets table)
 A list of strings of size 4. Example: "CLdi" stands for Lordaeron Cliff Dirt  
