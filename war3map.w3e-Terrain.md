@@ -4,18 +4,18 @@ This is the tileset file. It contains all the data about the tilesets of the map
 
 Here is the file format:
 
-	char[4]		"W3E!"
-	int32		w3e format version [0B 00 00 00]h = version 11
-	char		main tileset [TS]
-	int32		Custom tilesets flag (1 = custom tileset, 0 = no custom tileset)
-	int32		Amount 'a' of ground tilesets used (Maximum is 16)
-	char[4][a] 	Ground tilesets IDs (tilesets table)
-	int32		Amount 'b' of cliff tilesets used (Maximum is 16)
-	char[4][b] 	Cliff tilesets IDs (cliff tilesets table)
-	int32		Width of the map + 1 = Mx
-	int32		Height of the map + 1 = My
-	float		Horizontal center offset of the map
-	float		Vertical center offset of the map
+	char[4]		magic_number
+	int32		format_version
+	char		main_tileset
+	int32		uses_custom_tileset
+	int32		ground_tilesets
+	char[4][a] 	ground_tileset_ids
+	int32		cliff_tilesets
+	char[4][b] 	cliff_tilesets_ids
+	int32		width
+	int32		height
+	float		horizontal_offset
+	float		vertical_offset
 
 Then width * height tilepoints, each 7 bytes long:
 
@@ -29,13 +29,13 @@ Then width * height tilepoints, each 7 bytes long:
 	4bits		layer_height
 
 # Explanation
-	char[4]		"W3E!"
+	char[4]		magic_number
 A constant string at the start of the war3map.w3e file used to identify it.
 
-	int32		w3e format version [0B 00 00 00]h = version 11
+	int32		format_version
 The version. Seems to always be 11? Needs more investigation
 
-	char		main tileset [TS]
+	char		main_tileset
 This is the main tileset for the map. Each tileset has an .mpq in the game mpqs which contains some specific textures for this tileset like water or cliff textures. It can be one of the following:
 
 + A	Ashenvale  
@@ -59,20 +59,21 @@ This is the main tileset for the map. Each tileset has an .mpq in the game mpqs 
 
 ---
 
-	int32		Custom tilesets flag (1 = custom tileset, 0 = no custom tileset)
-Indicates whether this map uses a combination of textures from different tilesets or a predefined one from the list above.
+	int32		uses_custom_tileset
+Indicates whether this map uses a combination of textures from different tilesets or a predefined one from the list above.  
+(1 = custom tileset, 0 = no custom tileset)
 
-	int32		Amount 'a' of ground tilesets used (Maximum is 16)
-Indicates how many ground textures there are. The maximum is 16 since a tilepoint only allocates 4 bits and thus can save only 16 different values.
+	int32		ground_tilesets
+Indicates how many ground textures there are. There is no maximum except that a tilepoint only allocates 4 bits and thus can save only 16 different values and so only the first 16 tilesets are usable.
 
-	char[a][4] 	Ground tilesets IDs (tilesets table)
+	char[a][4] 	ground_tileset_ids
 A list of strings of size 4. Example: "Ldrt" stands for "Lordaeron Summer Dirt"  
 Refer to "TerrainArt\Terrain.slk" located in War3.mpq or War3x.mpq for more details.
 
-	int32		Amount 'b' of cliff tilesets used (Maximum is 16)
-Indicates how many cliff textures there are. There is no maximum except that a tilepoint only allocates 4 bits and thus can save only 16 different values and thus only the first 16 textures are usable.
+	int32		cliff_tilesets
+Indicates how many cliff textures there are. There is no maximum except that a tilepoint only allocates 4 bits and thus can save only 16 different values and so only the first 16 cliffs are usable.
 
-	char[4][b] 	Cliff tilesets IDs (cliff tilesets table)
+	char[b][4] 	cliff_tilesets_ids
 A list of strings of size 4. Example: "CLdi" stands for Lordaeron Cliff Dirt  
 Refer to "TerrainArt\CliffTypes.slk" located in War3.mpq or War3x.mpq for more details.
 
@@ -83,10 +84,10 @@ The cliff tile list is actually ignored, the World Editor will simply add the cl
 
 Width and Height of the map in tiles. We add 1 because a map of 256 x 256 tiles will have 257 x 257 corners.
 
-	float		Horizontap center offset of the map
-	float		Vertical center offset of the map
+	float		horizontal_offset
+	float		vertical_offset
 These 2 offsets are used in the scripts files, doodads and more.  
-The original (0,0) coordinate is at the bottom left of the map (looking from the top) and it's easier to work with (0,0) in the middle of the map.  
+The original (0,0) coordinate is at the bottom left of the map (looking from the top), but it's easier to work with (0,0) in the middle of the map.  
 These offsets are:
 > -1*(Mx - 1) * 128 / 2 and -1 * (My - 1) * 128 / 2  
 
@@ -95,7 +96,7 @@ where:
 > 	(Width - 1) and (Height - 1) are the width and the height of the map in tiles
 > 	128 is the size of a tile on the map  
 > 	/ 2 because we don't want the length, but the middle.  
-> 	-1 * because we are "translating" the center of the map, not giving it's new coordinates  
+> 	-1 * because we are "translating" the centre of the map, not giving it's new coordinates  
 
 ### Tilepoint
 
@@ -143,7 +144,7 @@ Which cliff texture to use (dirt, grass, snow, etc...). While technically this s
 The layer height is changed when using cliffs.
 
 # Implementation
-A reference implementation in C++ is available [here](https://github.com/stijnherfst/HiveWE/blob/master/HiveWE/Terrain.cpp) and a Javascript implementation [here](https://github.com/flowtsohg/mdx-m3-viewer/tree/master/src/viewer/handlers/w3x).
+A reference implementation in C++ is available [here](https://github.com/stijnherfst/HiveWE/blob/master/HiveWE/Terrain.cpp) and a JavaScript implementation [here](https://github.com/flowtsohg/mdx-m3-viewer/tree/master/src/viewer/handlers/w3x).
 ### Textures
 #### Ground Textures
 Ground Textures are either square or extended. Extended textures have extra variations for the "full" tile to reduce the amount of repetition when you have big patches of a single tile. Here you see a square (non extended) and extended texture.  
@@ -154,7 +155,7 @@ The ground_variation data in the tilepoints determines which of the variations t
 As you may have noticed the square texture and the left part of the extended texture have all kinds of variations for different texture combinations. Based on how many tilepoints in a tile share the same texture a variation is chosen. This is done for every texture that the tilepoints of that tile have. Let's take an example where the bottom left, top left and top right are all dirt and only the bottom right is grass.  
 ![Example Tile](http://g2f.nl/0nlnf18)  
 Now there is a nice formula to figure out which variation we need to pick. It requires that we number all the variations from 0 to 15 (just like we did with the extended variations). Then for every different texture in the tile (in this case dirt and grass) we make a bitstring (a sequence of 0's and 1's) and convert that to a number. Here is an example:  
-You will have to do this from the lowest ground_texture number to the highest since tiles can overlap eachother, thus we do dirt first.  
+You will have to do this from the lowest ground_texture number to the highest since tiles can overlap each other, thus we do dirt first.  
 
 	1   1  
 	1   0  
@@ -200,3 +201,24 @@ This will work for any combination of texture tiles. Now in the example we calcu
 
 What the code does is first get all the unique textures used by the four corners and sort them from lowest to highest (this is what the std::set does automatically). Then we take out the smallest ground_texture number and we add this to our vector (basically an array/list). After that we repeat the aforementioned process for every remaining texture.  
 > Note: In C++ true is implicitly converted to 1 and false to 0
+##### Blight
+Blight is not a texture defined in the map file, but instead each tilepoint has a Boolean flag indicating whether they are blight or not. If a tilepoint has the blight flag set to true then instead of using its original ground_texture it should use the blight texture. The blight texture is always on top of all other textures with the exception of cliff textures.
+##### Cliff Textures
+When a tilepoint has a cliff within its [Moore neighborhood](https://en.wikipedia.org/wiki/Moore_neighborhood) (a square around the tilepoint) then it should use the ground texture which belong to that cliff. These are defined in TerrainArt\CliffTypes.slk which can be found in the game mpq's.
+### Water
+Water consists of 45 textures which are looped to animate the water. These can be found in the tileset specific mpqs. The animation speed is tileset specific and can be found in TerrainArt\Water.slk.  
+
+Water changes colour and transparency based on the distance to the ground. The colours to interpolate between can be found in the TerrainArt\Water.slk. The heights used to interpolate can be found in UI\MiscData.txt:
+> // Depth-based colors  
+// The water plane is vertex colored based on the water "depth": the distance  
+// from the water plane to the ground.  These values define the colors for two  
+// distinct ranges: "shallow" (MinDepth to DeepLevel) and "deep" (DeepLevel to MaxDepth).  
+// where the color is found by interpolating between the corresponding colors given  
+// in TerrainArt/Water.slk.  
+> 
+> MinDepth=10  
+> DeepLevel=64  
+> MaxDepth=72  
+
+Note that to have 100% matching results you should use the same index order as the world editor so that the diagonal line goes from topleft to bottomright.  
+![Diagonal Line](http://g2f.nl/03ybj1h)
