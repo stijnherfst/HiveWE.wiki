@@ -1,0 +1,4 @@
+Warcraft loads its game files from a set of MPQs. These are basically zip files with all of the game its textures, models, and other data inside. There are multiple MPQ archives and they have to be checked for files that you want to load in a specific order.
+> Tileset MPQ -> Map MPQ -> War3Patch.mpq -> War3x.mpq -> War3.mpq  
+
+The tileset MPQ is a little special as you can only add it to the hierarchy once you have partially loaded the war3map.w3e file. It is again located in one of the game MPQs and you will have to search through them in the above specified order with the exception of the tileset MPQ as you have not loaded it yet.
