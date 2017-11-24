@@ -204,7 +204,7 @@ What the code does is first get all the unique textures used by the four corners
 ##### Blight
 Blight is not a texture defined in the map file, but instead each tilepoint has a Boolean flag indicating whether they are blight or not. If a tilepoint has the blight flag set to true then instead of using its original ground_texture it should use the blight texture. The blight texture is always on top of all other textures with the exception of cliff textures.
 ##### Cliff Textures
-When a tilepoint has a cliff within its [Moore neighborhood](https://en.wikipedia.org/wiki/Moore_neighborhood) (a square around the tilepoint) then it should use the ground texture which belong to that cliff. These are defined in TerrainArt\CliffTypes.slk which can be found in the game mpq's.
+When a tilepoint has a cliff within its [Moore neighborhood](https://en.wikipedia.org/wiki/Moore_neighborhood) (a square around the tilepoint) then it should use the ground texture which belong to that cliff. These are defined in "TerrainArt\CliffTypes.slk" which can be found in the game mpq's.
 ### Water
 Water consists of 45 textures which are looped to animate the water. These can be found in the tileset specific mpqs. The animation speed is tileset specific and can be found in TerrainArt\Water.slk.  
 
@@ -222,3 +222,35 @@ Water changes colour and transparency based on the distance to the ground. The c
 
 Note that to have 100% matching results you should use the same index order as the world editor so that the diagonal line goes from topleft to bottomright.  
 ![Diagonal Line](http://g2f.nl/03ybj1h)
+
+# Cliffs
+Cliffs in Warcraft 3 are made out of models. Each tilepoint chooses a model for its top right, top left, bottom right and bottom left based on the height differences in those tiles. When 2 tilepoints of a tile are both cliffs then a different model is used. This means that a tile will have always only 1 cliff model on it. All 94 of these models can be found in Doodads/Terrain/Cliffs and Doodads/Terrain/CityCliffs (which we will come to later). Here is an example of such a cliff model.  
+![Cliff 1](http://g2f.nl/0moq8vl) ![Cliff 2](http://g2f.nl/08eeqie)  
+Left you can see a single cliff model and to the right you see a cliff model where the top-left tilepoint and bottom-right tilepoint are both cliffs.  
+
+The formula for determining which cliff model to use depends on the relative layer_height difference. You take the lowest layer_height and then calculate the differences. You then add the difference to the char 'A' which gives you the filename. So for the left cliff above the layer_heights are (imaginary):  
+
+	13  12
+	12  12  
+
+The lowest layer height is then 12. This means that the differences in height are layer_height - 12:  
+
+	1  0
+	0  0  
+
+So only the top-left is different from the base height. We then add the differences to the character 'A':
+
+	'A' + 1 = B
+	'A' + 0 = A
+	'A' + 0 = A
+	'A' + 0 = A  
+
+We then concatenate which gives us BAAA. Finally we simply add "Cliffs" in front of it and ".mdx" at the back to get the correct filename. Except that some cliffs have variations to reduce visible repetition when you have a row of cliffs. This variation number can be 0, 1, and 2 which depends on the cliff_variation value you loaded for each tilepoint. The final filename is thus: "CliffsBAAAx.mdx" where x is the cliff_variation. The same can be repeated for the cliff shown to the right which yields "CliffsBABAx.mdx". Here is an example implementation in C++:
+
+	int base = std::min({ bottomLeft.layer_height, bottomRight.layer_height, topLeft.layer_height, topRight.layer_height });
+	std::string file_name = ""s + (char)('A' + topLeft.layer_height - base)
+		+ (char)('A' + topRight.layer_height - base)
+		+ (char)('A' + bottomRight.layer_height - base)
+		+ (char)('A' + bottomLeft.layer_height - base);  
+
+CityCliffs follow the same exact ordering and naming pattern except that their folder is "Doodads/Terrain/CityCliffs" and their filenames are prefixed by "CityCliffs" instead of just "Cliffs". Which type of cliff model to load can be found in "TerrainArt\CliffTypes.slk"
