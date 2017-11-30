@@ -260,6 +260,7 @@ Ramps are a little different from cliffs in that they take up 2 tiles of space. 
 ![Ramps slope side](http://g2f.nl/03hzgdd)  
 Where L seems to be the base for the slope side.
 The ASCII values of the characters uses for the slope side are:  
+
 	H - 72  
 	L - 76  
 	X - 88  
