@@ -254,3 +254,14 @@ We then concatenate which gives us BAAA. Finally we simply add "Cliffs" in front
 		+ (char)('A' + bottomLeft.layer_height - base);  
 
 CityCliffs follow the same exact ordering and naming pattern except that their folder is "Doodads/Terrain/CityCliffs" and their filenames are prefixed by "CityCliffs" instead of just "Cliffs". Which type of cliff model to load can be found in "TerrainArt\CliffTypes.slk"
+
+# Ramps
+Ramps are a little different from cliffs in that they take up 2 tiles of space. Just like cliffs their filenames contain the letters A, B and C, but they now also contain H, L and X. The side containing the actual slope always uses HLX and the other side ABC.  
+![Ramps slope side](http://g2f.nl/03hzgdd)  
+Where L seems to be the base for the slope side.
+The ASCII values of the characters uses for the slope side are:  
+	H - 72  
+	L - 76  
+	X - 88  
+
+Where the algorithm seems to be 'H' + 4^difference_to_base.
