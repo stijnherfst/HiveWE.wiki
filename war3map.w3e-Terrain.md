@@ -71,7 +71,9 @@ A list of strings of size 4. Example: "Ldrt" stands for "Lordaeron Summer Dirt"
 Refer to "TerrainArt\Terrain.slk" located in War3.mpq or War3x.mpq for more details.
 
 	int32		cliff_tilesets
-Indicates how many cliff textures there are. There is no maximum except that a tilepoint only allocates 4 bits and thus can save only 16 different values and so only the first 16 cliffs are usable.
+Indicates how many cliff textures there are. There is no maximum except that a tilepoint only allocates 4 bits and thus can save only 16 different values and so only the first 16 cliffs are usable.  
+
+Note that while the tilepoints allocate 4 bits for which cliff_tilesets_ids to use, the value 15 is reserved for ramps. See the documentation for cliff_texture below. This means that while you can define as many cliff_tilesets as you want the maximum of usable ones is 15.
 
 	char[b][4] 	cliff_tilesets_ids
 A list of strings of size 4. Example: "CLdi" stands for Lordaeron Cliff Dirt  
@@ -135,10 +137,12 @@ Which ground textures is used (dirt, grass, rock, etc...). This refers to one of
 Which variation of the texture to use (bones, holes, etc...). This is to reduce the amount of repetition.
 
 	3bits		cliff_variation
-? (Which model to use? Values seen are 0, 1, 2)
+Cliff variations seem to be allowed to be between the range 0 to 7. If the cliff variation model isn't available then the game will take the highest available one.
 
 	4bits		cliff_texture
-Which cliff texture to use (dirt, grass, snow, etc...). While technically this should refer to one of the cliff tilesets discussed earlier the cliff tile list is actually ignored, the World Editor will simply add the cliff tiles for each tile in the ground tile list, if a cliff version of this ground tile exists.
+Which cliff texture to use (dirt, grass, snow, etc...). While technically this should refer to one of the cliff tilesets discussed earlier the cliff tile list is actually ignored, the World Editor will simply add the cliff tiles for each tile in the ground tile list, if a cliff version of this ground tile exists.  
+
+Note that the value 15 is reserved for use as a ramp indicator. If the cliff_texture value of a tilepoint is 15 then it is a ramp. The correct texture to use for the ramp (grass, dirt, etc) can be deduced from the surrounding cliffs.
 
 	4bits		layer_height
 The layer height is changed when using cliffs.
@@ -204,7 +208,9 @@ What the code does is first get all the unique textures used by the four corners
 ##### Blight
 Blight is not a texture defined in the map file, but instead each tilepoint has a Boolean flag indicating whether they are blight or not. If a tilepoint has the blight flag set to true then instead of using its original ground_texture it should use the blight texture. The blight texture is always on top of all other textures with the exception of cliff textures.
 ##### Cliff Textures
-When a tilepoint has a cliff within its [Moore neighborhood](https://en.wikipedia.org/wiki/Moore_neighborhood) (a square around the tilepoint) then it should use the ground texture which belong to that cliff. These are defined in "TerrainArt\CliffTypes.slk" which can be found in the game mpq's.
+When a tilepoint has a cliff within its [Moore neighborhood](https://en.wikipedia.org/wiki/Moore_neighborhood) (a square around the tilepoint) then it should use the ground texture which belongs to that cliff. These are defined in "TerrainArt\CliffTypes.slk" which can be found in the game mpq's.  
+
+Thus the final order of importance is: cliff texture -> blight -> ground_texture.  
 ### Water
 Water consists of 45 textures which are looped to animate the water. These can be found in the tileset specific mpqs. The animation speed is tileset specific and can be found in TerrainArt\Water.slk.  
 
@@ -226,7 +232,7 @@ Note that to have 100% matching results you should use the same index order as t
 # Cliffs
 Cliffs in Warcraft 3 are made out of models. Each tilepoint chooses a model for its top right, top left, bottom right and bottom left based on the height differences in those tiles. When 2 tilepoints of a tile are both cliffs then a different model is used. This means that a tile will have always only 1 cliff model on it. All 94 of these models can be found in Doodads/Terrain/Cliffs and Doodads/Terrain/CityCliffs (which we will come to later). Here is an example of such a cliff model.  
 ![Cliff 1](http://g2f.nl/0moq8vl) ![Cliff 2](http://g2f.nl/08eeqie)  
-Left you can see a single cliff model and to the right you see a cliff model where the top-left tilepoint and bottom-right tilepoint are both cliffs.  
+Left you can see a single cliff model and to the right you see a cliff model where the top-left tilepoint and bottom-right tilepoint are both cliffs. To determine whether a tilepoint is a cliff you only need to check if it's top, top-right and right neighbour have a different layer_height than you.
 
 The formula for determining which cliff model to use depends on the relative layer_height difference. You take the lowest layer_height and then calculate the differences. You then add the difference to the char 'A' which gives you the filename. So for the left cliff above the layer_heights are (imaginary):  
 
@@ -256,13 +262,18 @@ We then concatenate which gives us BAAA. Finally we simply add "Cliffs" in front
 CityCliffs follow the same exact ordering and naming pattern except that their folder is "Doodads/Terrain/CityCliffs" and their filenames are prefixed by "CityCliffs" instead of just "Cliffs". Which type of cliff model to load can be found in "TerrainArt\CliffTypes.slk"
 
 # Ramps
-Ramps are a little different from cliffs in that they take up 2 tiles of space. Just like cliffs their filenames contain the letters A, B and C, but they now also contain H, L and X. The side containing the actual slope always uses HLX and the other side ABC.  
+Ramps are a little different from cliffs in that they take up 2 tiles of space. When a tilepoint is a cliff and it's cliff_texture value is 15 then it is a ramp. The right texture to use (grass, dirt, etc) can be determined from the cliffs around the ramp.  
+
+Just like cliffs their file names contain the letters A, B and C, but they now also contain H, L and X. The side containing the actual slope always uses HLX and the other side ABC.  
 ![Ramps slope side](http://g2f.nl/03hzgdd)  
-Where L seems to be the base for the slope side.
+Where H seems to be the base for the slope side.
 The ASCII values of the characters uses for the slope side are:  
 
 	H - 72  
 	L - 76  
 	X - 88  
 
-Where the algorithm seems to be 'H' + 4^difference_to_base.
+Where the algorithm seems to be 'H' + 4^difference_to_base.  
+
+Curiously enough the editor and game dont actually load any of the .mdx models containing X or C. This is visible sometimes when creating a ramp near a 2 height cliff.  
+![Missing ramp model](http://g2f.nl/01yq4w1)
