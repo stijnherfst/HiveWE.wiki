@@ -73,7 +73,7 @@ Refer to "TerrainArt\Terrain.slk" located in War3.mpq or War3x.mpq for more deta
 	int32		cliff_tilesets
 Indicates how many cliff textures there are. There is no maximum except that a tilepoint only allocates 4 bits and thus can save only 16 different values and so only the first 16 cliffs are usable.  
 
-Note that while the tilepoints allocate 4 bits for which cliff_tilesets_ids to use, the value 15 is reserved for ramps. See the documentation for cliff_texture below. This means that while you can define as many cliff_tilesets as you want the maximum of usable ones is 15.
+Note that while the tilepoints allocate 4 bits for which cliff_tilesets_ids to use, the value 15 is reserved for an unknown. This means that while you can define as many cliff_tilesets as you want the maximum of usable ones is 15.
 
 	char[b][4] 	cliff_tilesets_ids
 A list of strings of size 4. Example: "CLdi" stands for Lordaeron Cliff Dirt  
@@ -142,8 +142,7 @@ Cliff variations seem to be allowed to be between the range 0 to 7. If the cliff
 	4bits		cliff_texture
 Which cliff texture to use (dirt, grass, snow, etc...). While technically this should refer to one of the cliff tilesets discussed earlier the cliff tile list is actually ignored, the World Editor will simply add the cliff tiles for each tile in the ground tile list, if a cliff version of this ground tile exists.  
 
-Note that the value 15 is reserved for use as a ramp indicator. If the cliff_texture value of a tilepoint is 15 then it is a ramp. The correct texture to use for the ramp (grass, dirt, etc) can be deduced from the surrounding cliffs.
-
+Note that the value 15 is reserved for unknown reasons.
 	4bits		layer_height
 The layer height is changed when using cliffs.
 
@@ -262,7 +261,7 @@ We then concatenate which gives us BAAA. Finally we simply add "Cliffs" in front
 CityCliffs follow the same exact ordering and naming pattern except that their folder is "Doodads/Terrain/CityCliffs" and their filenames are prefixed by "CityCliffs" instead of just "Cliffs". Which type of cliff model to load can be found in "TerrainArt\CliffTypes.slk"
 
 # Ramps
-Ramps are a little different from cliffs in that they take up 2 tiles of space. When a tilepoint is a cliff and it's cliff_texture value is 15 then it is a ramp. The right texture to use (grass, dirt, etc) can be determined from the cliffs around the ramp.  
+Ramps are a little different from cliffs in that they take up 2 tiles of space. The right texture to use (grass, dirt, etc) can be determined from the cliffs around the ramp.  
 
 Just like cliffs their file names contain the letters A, B and C, but they now also contain H, L and X. The side containing the actual slope always uses HLX and the other side ABC.  
 ![Ramps slope side](http://g2f.nl/03hzgdd)  
