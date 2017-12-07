@@ -260,6 +260,9 @@ We then concatenate which gives us BAAA. Finally we simply add "Cliffs" in front
 
 CityCliffs follow the same exact ordering and naming pattern except that their folder is "Doodads/Terrain/CityCliffs" and their filenames are prefixed by "CityCliffs" instead of just "Cliffs". Which type of cliff model to load can be found in "TerrainArt\CliffTypes.slk"
 
+### Scaling
+When 4 corners of a cliff have different heights the cliff has to be scaled appropriately. This is simply adding the bilinear interpolations of the different heights to the current vertex it's z position.
+
 # Ramps
 Ramps are a little different from cliffs in that they take up 2 tiles of space. The right texture to use (grass, dirt, etc) can be determined from the cliffs around the ramp.  
 
