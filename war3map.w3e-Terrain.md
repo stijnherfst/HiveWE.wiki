@@ -30,7 +30,7 @@ Then width * height tilepoints, each 7 bytes long:
 
 # Explanation
 	char[4]		magic_number
-A constant string at the start of the war3map.w3e file used to identify it.
+The constant string "W3E!" at the start of the war3map.w3e file used to identify it.
 
 	int32		format_version
 The version. Seems to always be 11? Needs more investigation
