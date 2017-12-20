@@ -24,7 +24,7 @@ And then doodads_count doodad structures of variable length (usually 50 bytes).
 	uint8		life
 	uint32		item_table_pointer
 	uint32		item_sets_count
-	ItemSet		item_sets
+	ItemSet[]	item_sets
 	uint32		world_editor_id
 
 The above structure is variable in length due to the ItemSets which are repeated item_sets_count and look like this:
