@@ -37,7 +37,7 @@ Where item_id and chance are repeated sets_count times.
 
 ---
 
-After the last normal doodad definitions there are special doodads (those which can't be edited once they are placed). 
+After the last normal doodad definitions there are special doodads (those which can't be edited once they are placed). This includes anything from the Cliff/Terrain tab in the doodads palette.
 
 	uint32 special_format_version
 	uint32 special_doodads_count
