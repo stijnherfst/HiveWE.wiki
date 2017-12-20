@@ -1,6 +1,15 @@
-Loading Files: [Hierarchy](https://github.com/stijnherfst/HiveWE/wiki/Hierarchy)
+All the format descriptions are only written and kept up to date for the latest Warcraft III: The Frozen Throne.
 
-# Formats
+# Loading Files
+
+[Hierarchy](https://github.com/stijnherfst/HiveWE/wiki/Hierarchy)
+
+# General Formats
+
+.slk: [SYLK](https://github.com/stijnherfst/HiveWE/wiki/SLK)
+
+# Specific Formats
 
 Terrain: [war3map.w3e](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3e-Terrain)  
 Pathing: [war3map.wpm](https://github.com/stijnherfst/HiveWE/wiki/war3map.wpm-Pathing)
+Doodads: [war3map.doo](https://github.com/stijnherfst/HiveWE/wiki/war3map.doo-Doodads)
