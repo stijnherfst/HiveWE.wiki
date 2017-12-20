@@ -1,4 +1,4 @@
-All the format descriptions are only written and kept up to date for the latest Warcraft III: The Frozen Throne.
+All the format descriptions are only written and kept up to date for the latest Warcraft III: The Frozen Throne patch and thus may differ significantly from the Reign of Chaos versions.
 
 # Loading Files
 
