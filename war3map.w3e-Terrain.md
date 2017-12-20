@@ -106,7 +106,7 @@ where:
 Minimum height (-8192)  
 Normal height (ground level 0)  
 Maximum height (+8192)  
-The last two bits are unused.  
+The maximum height (and in effect the minimum height) are defined in "UI/MiscData.txt".
 
 The tilepoint "final height" you see on the WE is given by:  
 > (ground_height - 8192 + (layer - 2) * 512) / 4  
