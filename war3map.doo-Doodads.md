@@ -39,15 +39,15 @@ Where item_id and chance are repeated sets_count times.
 
 After the last normal doodad definitions there are special doodads (those which can't be edited once they are placed). This includes anything from the Cliff/Terrain tab in the doodads palette.
 
-	uint32 special_format_version
-	uint32 special_doodads_count
+	uint32		special_format_version
+	uint32		special_doodads_count
 
 Then special_doodads_count times a special doodad structure:
 
-	char[4]: special_doodad_id
-	uint32 special_x_position
-	uint32 special_y_position
-	uint32 special_z_position
+	char[4]		special_doodad_id
+	uint32		special_x_position
+	uint32		special_y_position
+	uint32		special_z_position
 
 # Explanation
 	char[4]		magic_number
