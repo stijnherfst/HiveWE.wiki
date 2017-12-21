@@ -45,9 +45,9 @@ After the last normal doodad definitions there are special doodads (those which 
 Then special_doodads_count times a special doodad structure:
 
 	char[4]		special_doodad_id
+	uint32		special_?
 	uint32		special_x_position
 	uint32		special_y_position
-	uint32		special_z_position
 
 # Explanation
 	char[4]		magic_number
@@ -110,3 +110,20 @@ The id of the item which you can use to find more information in "Units/ItemData
 
 	uint32		item_chance
 The percentual chance of this item being picked in the item set.
+
+### Special Doodad
+	uint32		special_format_version
+Seems to always be 0.
+
+	uint32		special_doodads_count
+Amount of special doodad structures each one measuring 16 bytes.
+
+	char[4]		special_doodad_id
+The id used to look up more doodad details in the slk files.
+
+	uint32		special_?
+Unknown exactly what value this is. Seems to be always 0.
+
+	uint32		special_x_position
+	uint32		special_y_position
+The position of the doodad relative to the bottom left corner. This value is in whole grid cells.
