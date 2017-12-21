@@ -37,25 +37,28 @@ Where item_id and chance are repeated sets_count times.
 
 ---
 
-After the last normal doodad definitions there are special doodads (those which can't be edited once they are placed). This includes anything from the Cliff/Terrain tab in the doodads palette.
+After the last normal doodad definitions there are terrain doodads (those which can't be edited once they are placed). This includes anything from the Cliff/Terrain tab in the doodads palette.
 
-	uint32		special_format_version
-	uint32		special_doodads_count
+	uint32		terrain_format_version
+	uint32		terrain_doodads_count
 
-Then special_doodads_count times a special doodad structure:
+Then terrain_doodads_count times a special doodad structure:
 
-	char[4]		special_doodad_id
-	uint32		special_?
-	uint32		special_x_position
-	uint32		special_y_position
+	char[4]		terrain_doodad_id
+	uint32		terrain_?
+	uint32		terrain_x_position
+	uint32		terrain_y_position
 
 # Explanation
 	char[4]		magic_number
 The constant string "W3do" at the start of the war3map.doo used to identify it.
+
 	int32		format_version
 The version where 8 or higher signals that it is the TFT format.
+
 	int32		format_subversion?
 Unknown, seems to be "0B 00 00 00".
+
 	int32		doodads_count
 The amount of doodads.
 
@@ -111,19 +114,19 @@ The id of the item which you can use to find more information in "Units/ItemData
 	uint32		item_chance
 The percentual chance of this item being picked in the item set.
 
-### Special Doodad
-	uint32		special_format_version
+### Terrain Doodad
+	uint32		terrain_format_version
 Seems to always be 0.
 
-	uint32		special_doodads_count
+	uint32		terrain_doodads_count
 Amount of special doodad structures each one measuring 16 bytes.
 
-	char[4]		special_doodad_id
+	char[4]		terrain_doodad_id
 The id used to look up more doodad details in the slk files.
 
-	uint32		special_?
+	uint32		terrain_?
 Unknown exactly what value this is. Seems to be always 0.
 
-	uint32		special_x_position
-	uint32		special_y_position
+	uint32		terrain_x_position
+	uint32		terrain_y_position
 The position of the doodad relative to the bottom left corner. This value is in whole grid cells.
