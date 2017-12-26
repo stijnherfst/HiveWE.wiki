@@ -143,6 +143,7 @@ Cliff variations seem to be allowed to be between the range 0 to 7. If the cliff
 Which cliff texture to use (dirt, grass, snow, etc...). While technically this should refer to one of the cliff tilesets discussed earlier the cliff tile list is actually ignored, the World Editor will simply add the cliff tiles for each tile in the ground tile list, if a cliff version of this ground tile exists.  
 
 Note that the value 15 is reserved for unknown reasons.
+
 	4bits		layer_height
 The layer height is changed when using cliffs.
 
