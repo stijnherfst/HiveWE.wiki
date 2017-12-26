@@ -120,7 +120,7 @@ The highest bit (bit 15) is used for the boundary flag 1.
 The tilepoint "water level" you see on the WE is given by:  
 > (water_level - 8192) / 4 - 89.6
 
-Where 8192 is the "ground zero" level, -89.6 is the water zero level. The water zero level is a constant value found in Water.slk * 128. So height = -0,7 --> water_zero_level = -0,7 * 128 = -89.6.
+Where 8192 is the "ground zero" level, -89.6 is the water zero level. The water zero level is a variable value found in Water.slk * 128. So if it is -0,7 --> water_zero_level = -0,7 * 128 = -89.6.
 
 	4bits		flags
 Flags values (shown as big endian):
