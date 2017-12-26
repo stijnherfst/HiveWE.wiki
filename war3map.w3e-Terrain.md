@@ -148,6 +148,13 @@ The layer height is changed when using cliffs.
 
 # Implementation
 A reference implementation in C++ is available [here](https://github.com/stijnherfst/HiveWE/blob/master/HiveWE/Terrain.cpp) and a JavaScript implementation [here](https://github.com/flowtsohg/mdx-m3-viewer/tree/master/src/viewer/handlers/w3x).
+
+### Heightmap
+
+While the specification above sprinkles some 8192 here and there in the height calculations you won't actually need those if you divide by 512 when parsing war3map.w3e. You will then get the values in the range needed if you assume a tile is 1 unit wide.
+
+	ground_height = (ground_height - 8192.f) / 512.f
+
 ### Textures
 #### Ground Textures
 Ground Textures are either square or extended. Extended textures have extra variations for the "full" tile to reduce the amount of repetition when you have big patches of a single tile. Here you see a square (non extended) and extended texture.  
@@ -260,8 +267,16 @@ We then concatenate which gives us BAAA. Finally we simply add "Cliffs" in front
 
 CityCliffs follow the same exact ordering and naming pattern except that their folder is "Doodads/Terrain/CityCliffs" and their filenames are prefixed by "CityCliffs" instead of just "Cliffs". Which type of cliff model to load can be found in "TerrainArt\CliffTypes.slk"
 
-### Scaling
-When 4 corners of a cliff have different heights the cliff has to be scaled appropriately. This is simply adding the bilinear interpolations of the different heights to the current vertex it's z position.
+### Deformation
+When one corner of a cliff has a different height than the others the cliff has to be deformed appropriately. This is simply adding the bilinear interpolations of the different heights to the current vertex it's z position. Some raw GLSL code to illustrate:
+
+	float bottom = mix(topRight, topLeft, -(vertex.x / 128.f));
+	float top = mix(bottomRight, bottomLeft, -(vertex.x / 128.f));
+	float value = mix(bottom, top, vertex.y / 128.f);
+
+	gl_Position = MVP * vec4(vertex.xy, vertex.z + value * 128.f, 1);
+
+> Oftentimes in my C++ implementation bottom and top are reversed since OpenGL flips textures vertically. I should fix it sometime
 
 # Ramps
 Ramps are a little different from cliffs in that they take up 2 tiles of space. The right texture to use (grass, dirt, etc) can be determined from the cliffs around the ramp.  
