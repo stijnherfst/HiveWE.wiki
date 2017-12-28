@@ -45,8 +45,9 @@ Extracting the relevant information is relatively simple:
 	walkable = !(byte & 2);
 	flyable = !(byte & 4);
 	buildable = !(byte & 8);
-	blight = !(byte & 20);
-	water = !(byte & 40);
+	blight = !(byte & 32);
+	water = !(byte & 64);
+	unknown = !(byte & 128);
 
 The color of the pathing map in the editor is determined as such:
 
