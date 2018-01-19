@@ -37,7 +37,7 @@ Holds information about the pathability of the tile. Each bit is a boolean for a
 0x80: 1=unknown, 0=normal  
 
 # Implementation
-A reference implementation in C++ is available [here](https://github.com/stijnherfst/HiveWE/blob/master/HiveWE/PathingMap.cpp).
+A reference implementation in C++ is available [here](https://github.com/stijnherfst/HiveWE/blob/545a113de47486e892509e01ef5f5f0b193ea7bd/HiveWE/PathingMap.cpp#L1).
 
 Extracting the relevant information is relatively simple:  
 
