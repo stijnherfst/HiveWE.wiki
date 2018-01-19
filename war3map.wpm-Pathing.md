@@ -42,12 +42,12 @@ A reference implementation in C++ is available [here](https://github.com/stijnhe
 Extracting the relevant information is relatively simple:  
 
 	uint8_t byte = reader.read<uint8_t>();
-	walkable = !(byte & 2);
-	flyable = !(byte & 4);
-	buildable = !(byte & 8);
-	blight = !(byte & 32);
-	water = !(byte & 64);
-	unknown = !(byte & 128);
+	walkable =	!(byte & 0b00000010);
+	flyable = 	!(byte & 0b00000100);
+	buildable = 	!(byte & 0b00001000);
+	blight = 	!(byte & 0b00100000);
+	water = 	!(byte & 0b01000000);
+	unknown = 	!(byte & 0b10000000);
 
 The color of the pathing map in the editor is determined as such:
 
