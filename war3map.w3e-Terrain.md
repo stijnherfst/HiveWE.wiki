@@ -84,7 +84,7 @@ The cliff tile list is actually ignored, the World Editor will simply add the cl
 	int32		Width of the map + 1
 	int32		Height of the map + 1
 
-Width and Height of the map in tiles. We add 1 because a map of 256 x 256 tiles will have 257 x 257 corners.
+Width and Height of the map in tilepoints. We add 1 because a map of 256 x 256 tiles will have 257 x 257 tilepoints.
 
 	float		horizontal_offset
 	float		vertical_offset
