@@ -59,10 +59,10 @@ The color of the pathing map in the editor is determined as such:
 
 The circled red peasant when given the command to move to the red cross should take the black route. Instead it takes the blue route even though the black route is possible (and the shortest).
 
-![One Width Pathing Routes](http://g2f.nl/0t2uluw)
+![One Width Pathing Routes](http://g2f.nl/02e6wyu)
 
 This is because the black path only is 1 wide at a certain point. The game only calculates paths for 1 width when it is very close to its destination. This is due to performance concerns
 
-![One Width Hightlight](http://g2f.nl/076k455)
+![One Width Hightlight](http://g2f.nl/0q77er2)
 
 But this range for 1 cell calculations is very very small. I think that it is like that because the original developers never found a need for such detailed mapping, but the code is there in the game.
