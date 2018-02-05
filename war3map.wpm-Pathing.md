@@ -63,6 +63,6 @@ The circled red peasant when given the command to move to the red cross should t
 
 This is because the black path only is 1 wide at a certain point. The game only calculates paths for 1 width when it is very close to its destination. This is due to performance concerns
 
-![One Width Hightlight](http://g2f.nl/0q77er2)
+![One Width Hightlight](http://g2f.nl/0r0kqn8)
 
 But this range for 1 cell calculations is very very small. I think that it is like that because the original developers never found a need for such detailed mapping, but the code is there in the game.
