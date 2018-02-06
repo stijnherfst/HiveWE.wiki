@@ -55,7 +55,7 @@ The color of the pathing map in the editor is determined as such:
 	int g = flyable ? 0 : 255;
 	int b = buildable ? 0 : 255;
 
-# Implementation
+# Bugs and Oddities
 
 The circled red peasant when given the command to move to the red cross should take the black route. Instead it takes the blue route even though the black route is possible (and the shortest).
 
