@@ -35,6 +35,8 @@ The above structure is variable in length due to the ItemSets which are repeated
 
 Where item_id and chance are repeated sets_count times.
 
+> Anything to do with item sets is not present in file version 7
+
 ---
 
 After the last normal doodad definitions there are terrain doodads (those which can't be edited once they are placed). This includes anything from the Cliff/Terrain tab in the doodads palette.
