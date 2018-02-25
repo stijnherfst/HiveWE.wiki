@@ -95,9 +95,9 @@ The scale of the places unit/item.
 
 	int8		flags
 
-> 0 = Invisible and non-solid tree
-> 1 = Visible but non-solid tree
-> 2 = Normal tree (visible and solid)
+> 0 = Invisible and non-solid tree  
+> 1 = Visible but non-solid tree  
+> 2 = Normal tree (visible and solid)  
 
 	int32		player number
 The owner of the unit. This is 0 indexed so player 0 is Red.
@@ -196,6 +196,21 @@ The creation number of the target rect in war3map.w3r. -1 = deactivated.
 
 	int32		creation_number
 Some kind of uniquely identifiable id?
+
+### Random IDs
+
+#### Random item IDs
+Random item ids are of the type char[4] where the 1st letter is "Y" and the 3rd letter is "I" the 2nd letter narrows it down to items of a certain item types  
+"Y" = any type  
+"i" to "o" = item of this type, the letters are in order of the item types in the dropdown box ("i" = charged)  
+the 4th letter narrows it down to items of a certain level  
+"/" = any level (ASCII 47)  
+"0" ... = specific level (this is ASCII 48 + level, so level 10 will be ":" and level 15 will be "?" and so on)  
+
+#### Random unit IDs
+Random unit ids are of the type char[4] where the 1st three letters are "YYU" the 4th letter narrows it down to units of a certain level  
+"/" = any level (ASCII 47)  
+"0" ... = specific level (this is ASCII 48 + level, so level 10 will be ":" and level 15 will be "?" and so on)  
 
 # Implementation
 
