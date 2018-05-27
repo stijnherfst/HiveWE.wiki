@@ -36,6 +36,7 @@ Like how the Blue Dragonspawn model has it named Stand -Var1 because they were w
 
  There is a custom spell which changes the owner of the heroes in an area then 10 seconds later the heroes becomes the true owners'. What happens is that when that hero dies ( the one that has been "charmed") it gets removed from the game. Another information if that would be useful. Heroes have an Ankh item they die and respawn with ankh but die and gets removed totally ( Items are left behind). ( there is no trigger that removes a hero). Any thoughts?
 
+Another note that I was not clear about is that some of the night elf ancients (Tree of Life, iirc) use a combination of stuff. I was thinking stand ready, but checking again the Tree of Life has Stand Alternate Upgrade First Second which needs to be distinguished from stand work alternate birth upgrade first second (which the editor doesn't need to render, since it's a Stand Work anim)
 
 
 
