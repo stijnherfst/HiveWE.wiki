@@ -130,7 +130,7 @@ The % chance of this item to drop
 ?. Default is 12500
 
 	float		target_acquisition
-?. -1 = normal, -2 = camp
+This value is -1 for normal range (800) and -2 for camp(200). Unsure why it is a float.
 
 	int32		hero_level
 The level of the hero. Set to 1 for non hero units and items
