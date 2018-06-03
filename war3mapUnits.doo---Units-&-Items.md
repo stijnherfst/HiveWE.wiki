@@ -91,7 +91,7 @@ The angle which the unit faces.
 	float		scale X
 	float		scale Y
 	float		scale Z
-The scale of the places unit/item.
+The scale of the placed unit/item. It seems like the editor fully ignores this field so setting it doesn't change anything.
 
 	int8		flags
 
