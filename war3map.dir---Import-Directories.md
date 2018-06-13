@@ -19,9 +19,12 @@ The version of the file. Initial version is 1.
 ### Item Structure
 	uint32		item_count
 The amount of sub structures.
+
 	uint8		is_directory
 Whether this structure is a directory. While an item_count > 0 might be seen as a directory this does not account for there to be empty folders.
-	c_string	name
+
+	c_string	name  
 A null-terminated string of either the directory name or the import name
+
 	uint8		is_custom
 Whether the import is custom. Refer to the page for war3map.imp[ToDo create] for the logic behind imports
