@@ -1,6 +1,6 @@
 The SYLK format with the extension .slk defines an ASCII representation of a table. The format described hereafter is not the complete SYLK format, but rather the subset of it used by Blizzard. The full SYLK specification can be found [here](https://en.wikipedia.org/wiki/SYmbolic_LinK_(SYLK)), but includes things like formatting and styling which aren't relevant to the Warcraft game data.
 
-#Format  
+# Format  
 An SLK file is built out of records where there is always only one per line. Every record can have zero or more fields of which some are mandatory and some aren't. There is no mandatory order in which field should appear within records. Fields themselves are separated by a semicolon ";". Any line in the file that is not one of the following records should be skipped.
 
 	ID  
