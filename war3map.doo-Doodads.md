@@ -16,7 +16,7 @@ And then doodads_count doodad structures of variable length (usually 50 bytes).
 	float		x_position
 	float		y_position
 	float		z_position
-	float		angle
+	float		rotation_angle
 	float		x_scale
 	float		y_scale
 	float		z_scale
