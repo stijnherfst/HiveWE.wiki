@@ -10,13 +10,13 @@ And then units times a variable sized block with minimum size of 111 bytes:
 
 	char[4]		unit_ID
 	int32		variation
-	float		coordinate X
-	float		coordinate Y
-	float		coordinate Z
+	float		x_position
+	float		y_position
+	float		z_position
 	float		rotation angle
-	float		scale X
-	float		scale Y
-	float		scale Z
+	float		x_scale
+	float		y_scale
+	float		z_scale
 	int8		flags
 	int32		player number
 	int8 		unknown
