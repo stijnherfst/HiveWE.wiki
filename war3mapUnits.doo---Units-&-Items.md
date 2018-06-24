@@ -13,7 +13,7 @@ And then units times a variable sized block with minimum size of 111 bytes:
 	float		x_position
 	float		y_position
 	float		z_position
-	float		rotation angle
+	float		rotation_angle
 	float		x_scale
 	float		y_scale
 	float		z_scale
