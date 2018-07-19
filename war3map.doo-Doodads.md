@@ -47,7 +47,7 @@ After the last normal doodad definitions there are terrain doodads (those which 
 Then terrain_doodads_count times a special doodad structure:
 
 	char[4]		terrain_doodad_id
-	uint32		terrain_?
+	uint32		terrain_variation
 	uint32		terrain_x_position
 	uint32		terrain_y_position
 
@@ -126,8 +126,8 @@ Amount of special doodad structures each one measuring 16 bytes.
 	char[4]		terrain_doodad_id
 The id used to look up more doodad details in the slk files.
 
-	uint32		terrain_?
-Unknown exactly what value this is. Seems to be always 0.
+	uint32		terrain_variation
+Seems to be an unused variation parameter. Always 0?
 
 	uint32		terrain_x_position
 	uint32		terrain_y_position
