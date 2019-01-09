@@ -107,8 +107,10 @@ The owner of the unit. This is 0 indexed so player 0 is Red.
 These two bytes are completely unknown.
 
 	int32		health
+The health percentage between 0 to 100. -1 is default and is the same as 100.
+
 	int32		mana
-The health/mana of the unit (absolute or percentage?). -1 to use default (default being 100% hp/mp?)
+The mana of the unit in absolute amount.
 
 	int32		item_table_pointer
 If -1		No item table used
