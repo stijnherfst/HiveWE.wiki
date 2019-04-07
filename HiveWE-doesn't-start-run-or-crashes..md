@@ -12,7 +12,7 @@ HiveWE version to game version mapping:
 
 | HiveWE Version | Warcraft Version |
 |----------------|------------------|
-| 0.4, 0.5       | 1.30, 1.31       |
+| 0.4, 0.5       | 1.30             |
 | 0.3            | 1.29             |
 | 0.1, 0.2       | 1.28.5           |
 
