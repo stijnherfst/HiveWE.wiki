@@ -14,6 +14,7 @@ Terrain: [war3map.w3e](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3e-Te
 Pathing: [war3map.wpm](https://github.com/stijnherfst/HiveWE/wiki/war3map.wpm-Pathing)  
 Doodads: [war3map.doo](https://github.com/stijnherfst/HiveWE/wiki/war3map.doo-Doodads)  
 Units & Items: [war3mapUnits.doo](https://github.com/stijnherfst/HiveWE/wiki/war3mapUnits.doo---Units-&-Items)  
+Regions: [war3map.w3r](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3r-Regions)  
 Map Information [war3map.w3i](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3i---Map-Information)
 
 # HiveWE Custom Formats
