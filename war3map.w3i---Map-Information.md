@@ -3,6 +3,7 @@ Contains general info about the map such as it's name, loading screen title/text
 # Format
 	uint32		format_version
 	uint32		map_version
+	uint32		editor_version
 	c_string	name
 	c_string	author
 	c_string	description
@@ -77,6 +78,9 @@ The version number where 18 is for RoC and 25 is for TFT
 
 	uint32		map_version
 The map version which is incremented by one in the editor for everytime the map is saved
+
+	uint32		editor_version
+The version of the editor that the map was last saved with.
 
 	c_string	name  
 The map it's name used for displaying ingame. Before the map has fully downloaded the filename is shown instead.
