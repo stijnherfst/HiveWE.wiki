@@ -178,3 +178,11 @@ The map tileset which can be one as defined in the specification for war3map.w3e
 	uint32		available_tech
 		uint32		player_flags
 		char[4]		id
+
+# Other Info
+Editor version to game version table  
+
+| Warcraft Version | Editor Version |
+|------------------|----------------|
+| 1.30             | 6061           |
+| 1.31 PTR         | 6072           |
