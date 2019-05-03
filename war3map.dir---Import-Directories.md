@@ -1,3 +1,5 @@
+**With the advent of folder based map editing this functionality has been succeeded and this document deprecated**
+
 The war3map.dir format is a custom file type created for HiveWE that allows for storing and categorizing imports in a directory structure. The file is designed such that it can be easily compared and updated when the original war3map.imp file has changed as to keep compatibility with the original World Editor.
 
 # Format  
