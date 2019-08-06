@@ -286,7 +286,7 @@ Always 1 for comments, variable for triggers and custom script
 
 				int32		is_custom_script
 
-Always 1 for custom script, always 0 otherwise
+Always 1 for custom script, 1 for converted triggers, always 0 otherwise
 
 				int32		initially_off
 
