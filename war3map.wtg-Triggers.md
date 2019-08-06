@@ -5,6 +5,8 @@ Triggers, comments and scripts can be in any order so check the classifier and d
 
 Events, conditions and actions can be in any order so check the classifier and disregard the order given in this document.
 
+Thanks to BogdanW3 for the specification and his hard work on HiveWE!
+
 # Experimental 1.31 WTG format  
 
 	char[4]		magic_number (WTG!)
