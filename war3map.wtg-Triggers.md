@@ -19,25 +19,30 @@ Thanks to BogdanW3 for the specification and his hard work on HiveWE!
 	
 	int32		category_count
 	int32		deleted_category_count
-
 	for each deleted_category {
 		int32		variable_id
 	}
 
 	int32		trigger_count
 	int32		deleted_trigger_count
-
 	for each deleted_trigger {
-		int32: 	variable_id
+		int32		variable_id
 	}
 
 	int32		trigger_comment_count
-	int32		?
-	int32		custom_script_count
-	int32		?
-	int32		variable_count
-	int32		deleted_variables_count
+	int32		deleted_comment_count
+	for each deleted_comment {
+		int32		comment_id
+	}
 
+	int32		custom_script_count
+	int32		deleted_script_count
+	for each deleted_script {
+		int32		script_id
+	}
+
+	int32		variable_count
+	int32		deleted_variable_count
 	for each deleted_variable {
 		int32		variable_id
 	}
@@ -138,7 +143,6 @@ Used to identify which format the file is.
 Includes both existing and deleted categories
 
 	int32		deleted_category_count
-
 	for each deleted_category {
 		int32		variable_id
 
@@ -147,28 +151,49 @@ The last byte is 00 instead of 02
 	}
 
 	int32		trigger_count
-	int32		deleted_trigger_count
 
+Includes both existing and deleted triggers
+
+	int32		deleted_trigger_count
 	for each deleted_trigger {
-		int32: 	variable_id
+		int32		variable_id
 
 The last byte is 00 instead of 03
 
 	}
 
 	int32		trigger_comment_count
-	int32		?
 
-0 and 1 were observed values
+Includes both existing and deleted comments
+
+	int32		deleted_comment_count
+	for each deleted_comment {
+		int32		comment_id
+
+The last byte is 00 instead of 04
+
+	}
+
 
 	int32		custom_script_count
-	int32		?
+
+Includes both existing and deleted scripts
+
+	int32		deleted_script_count
+	for each deleted_script {
+		int32		script_id
+
+The last byte is 00 instead of 05
+
+	}
 
 0 and 1 were observed values
 
 	int32		variable_count
-	int32		deleted_variables_count
 
+Includes both existing and deleted variables
+
+	int32		deleted_variables_count
 	for each deleted_variable {
 		int32		variable_id
 
