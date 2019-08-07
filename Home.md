@@ -16,6 +16,7 @@ Doodads: [war3map.doo](https://github.com/stijnherfst/HiveWE/wiki/war3map.doo-Do
 Units & Items: [war3mapUnits.doo](https://github.com/stijnherfst/HiveWE/wiki/war3mapUnits.doo---Units-&-Items)  
 Regions: [war3map.w3r](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3r-Regions)  
 Map Information [war3map.w3i](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3i---Map-Information)
+Triggers [war3map.wtg](https://github.com/stijnherfst/HiveWE/wiki/war3map.wtg-Triggers)
 
 # HiveWE Custom Formats
 The following formats are made for HiveWE or general use. 
