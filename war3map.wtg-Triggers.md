@@ -57,7 +57,9 @@ Thanks to BogdanW3 for the specification and his hard work on HiveWE!
 		string		type
 		int32		?
 		int32		is_array
-		int32		array_length
+		if is_array {
+			int32		array_length
+		}
 		int32		value_set
 		string		value
 		int32		variable_id
