@@ -72,47 +72,45 @@ Thanks to BogdanW3 for the specification and his hard work on HiveWE!
 	int32		?
 	int32		?
 
-	for each category {
-		int32		classifier_category
-		int32		category_id
-		string		category_Name
-		int32		is_comment
-		int32		?
-		int32		parent_category_id
 
-		for each trigger/comment/script/variable {
+	for each category/trigger/comment/script/variable {
+		int32		classifier
+		if category {
+			int32		category_id
+			string		category_Name
+			int32		is_comment
+			int32		?
+			int32		parent_category_id
+		}
+		if trigger/comment/script {
+			string		trigger_name
+			string		trigger_comment
+			int32		is_comment
+			int32		trigger_id
+			int32		is_enabled
+			int32		is_custom_script
+			int32		initially_off
+			int32		run_on_map_initialization
+			int32		parent_category_id
+			int32		ECA_count
 
-			if trigger/comment/script {
-				int32		classifier
-				string		trigger_name
-				string		trigger_comment
-				int32		is_comment
-				int32		trigger_id
-				int32		is_enabled
-				int32		is_custom_script
-				int32		initially_off
-				int32		run_on_map_initialization
-				int32		parent_category_id
-				int32		ECA_count
-
-				if trigger {
-					for each ECA {
-						int32		classifier
-						if is_child {
-							int32		group
-						}
-						string		Event
-						int32		enabled
-						Parameters	
-						int32		child_eca_count
-						ECA[]		ECAs
+			if trigger {
+				for each ECA {
+					int32		classifier
+					if is_child {
+						int32		group
 					}
+					string		Event
+					int32		enabled
+					Parameters	
+					int32		child_eca_count
+					ECA[]		ECAs
 				}
-			} else if variable {
-				int32		variable_id
-				string		name
-				int32		parent_category_id
 			}
+		} else if variable {
+			int32		variable_id
+			string		name
+			int32		parent_category_id
 		}
 	}
 
@@ -261,97 +259,93 @@ map header + category_count + trigger_count + comment_count + custom_script_coun
 
 FF FF FF FF always observed
 
-	for each category {
-		int32		classifier_category
+	for each category/trigger/comment/script/variable {
+		int32		classifier
 
-4
-
-		int32		category_id
-
-Last byte always 02
-
-		string		category_name
-		int32		is_comment
-
-Effectively a boolean.
-
-		int32		?
-
-0 and 1 were observed
-
-		int32		parent_category_id
-
-0 when not a subcategory, otherwise it refers to its parent ID
-
-		for each trigger/comment/script/variable {
-			int32		classifier
-
+category:		4
 trigger: 		8  
 comment: 		16  
 custom script	32  
 variable:		64
 
-			if trigger/comment/script {
-				string		name
-				string		comments
-				int32		is_comment
+		if category {
+			int32		category_id
+
+Last byte always 02
+
+			string		category_Name
+			int32		is_comment
+
+Effectively a boolean.
+
+			int32		?
+
+0 and 1 were observed
+
+			int32		parent_category_id
+
+0 when not a subcategory, otherwise it refers to its parent ID
+
+		}
+		if trigger/comment/script {
+			string		trigger_name
+			string		trigger_comment
+			int32		is_comment
 
 Always 0 for trigger and custom script
 
-				int32		trigger_id
+			int32		trigger_id
 
 Last byte for every type is:  
 trigger: 		03  
 comment: 		04  
-custom script:  05
 
-				int32		is_enabled
+			int32		is_enabled
 
 Always 1 for comments, variable for triggers and custom script
 
-				int32		is_custom_script
+			int32		is_custom_script
 
 Always 1 for custom script, 1 for converted triggers, always 0 otherwise
 
-				int32		initially_off
+			int32		initially_off
 
 Always 0 for custom script and comments. Variable for triggers
 
-				int32		run_on_map_initialization
+			int32		run_on_map_initialization
 
 Only possible for triggers converted to text? Alweays 0 for comments and custom script?
 
-				int32		parent_category_id
-				int32		ECA_count
+			int32		parent_category_id
+			int32		ECA_count
 
-				if trigger {
-					for each ECA {
-						int32		classifier
+			if trigger {
+				for each ECA {
+					int32		classifier
 
 event: 		0  
 condition: 	1  
 action: 	2
 
-						if is_child {
-							int32		group
-						}
-						string		Event
-						int32		enabled
+					if is_child {
+						int32		group
+					}
+					string		Event
+					int32		enabled
 
 Effectively a boolean
 
-						Parameters	
-						int32		child_eca_count
-						ECA[]		ECAs
-					}
+					Parameters	
+					int32		child_eca_count
+					ECA[]		ECAs
 				}
-			} else if variable {
-				int32		variable_id
+			}
+		} else if variable {
+			int32		variable_id
 
 Last byte always 06
 
-				string		name
-				int32		parent_category_id
-			}
+			string		name
+			int32		parent_category_id
 		}
 	}
