@@ -21,8 +21,8 @@ Then width * height tilepoints, each 7 bytes long:
 
 	int16		ground_height
 	int16		water_height + boundary_flag
-	4bits		flags
 	4bits		ground_texture
+	4bits		flags
 	5bits		ground_variation
 	3bits		cliff_variation
 	4bits		cliff_texture
@@ -91,7 +91,7 @@ Width and Height of the map in tilepoints. We add 1 because a map of 256 x 256 t
 These 2 offsets are used in the scripts files, doodads and more.  
 The original (0,0) coordinate is at the bottom left of the map (looking from the top), but it's easier to work with (0,0) in the middle of the map.  
 These offsets are:
-> -1*(Mx - 1) * 128 / 2 and -1 * (My - 1) * 128 / 2  
+> -1 * (Mx - 1) * 128 / 2 and -1 * (My - 1) * 128 / 2  
 
 where:
 
@@ -122,6 +122,9 @@ The tilepoint "water level" you see on the WE is given by:
 
 Where 8192 is the "ground zero" level, -89.6 is the water zero level. The water zero level is a variable value found in Water.slk * 128. So if it is -0,7 --> water_zero_level = -0,7 * 128 = -89.6.
 
+	4bits		ground_texture
+Which ground textures is used (dirt, grass, rock, etc...). This refers to one of the ground tilesets discussed earlier.
+
 	4bits		flags
 Flags values (shown as big endian):
 
@@ -129,9 +132,6 @@ Flags values (shown as big endian):
 > 0x0020 --> blight flag (ground will look like Undead's ground)  
 > 0x0040 --> water flag (enable water)  
 > 0x0080 --> boundary flag 2 (used on "camera bounds" area. Usually set by the World Editor "boundary" tool.)  
-
-	4bits		ground_texture
-Which ground textures is used (dirt, grass, rock, etc...). This refers to one of the ground tilesets discussed earlier.
 
 	5bits		ground_variation
 Which variation of the texture to use (bones, holes, etc...). This is to reduce the amount of repetition.
@@ -276,8 +276,6 @@ When one corner of a cliff has a different height than the others the cliff has 
 	float value = mix(bottom, top, vertex.y / 128.f);
 
 	gl_Position = MVP * vec4(vertex.xy, vertex.z + value * 128.f, 1);
-
-> Oftentimes in my C++ implementation bottom and top are reversed since OpenGL flips textures vertically. I should fix it sometime
 
 # Ramps
 Ramps are a little different from cliffs in that they take up 2 tiles of space. The right texture to use (grass, dirt, etc) can be determined from the cliffs around the ramp.  
