@@ -3,7 +3,13 @@ Contains general info about the map such as it's name, loading screen title/text
 # Format
 	uint32		format_version
 	uint32		map_version
-	uint32		editor_version
+	if (format_version >= 28) {
+		uint32		editor_version;
+		uint32		game_version_major;
+		uint32		game_version_minor;
+		uint32		game_version_patch;
+		uint32		game_version_build;
+	}
 	c_string	name
 	c_string	author
 	c_string	description
@@ -46,6 +52,10 @@ Contains general info about the map such as it's name, loading screen title/text
 	uint8		water_color_blue
 	uint8		water_color_alpha
 
+	if (format_version >= 28) {
+		uint32		script_type
+	}
+
 	uint32		players
 		uint32		internal_number
 		uint32		type
@@ -56,6 +66,10 @@ Contains general info about the map such as it's name, loading screen title/text
 		float		starting_position_y
 		uint32		ally_low_priorities_flag
 		uint32		ally_high_priorities_flag
+		if (format_version >= 31) {
+			uint32		enemy_low_priorities_flags
+			uint32		enemy_high_priorities_flags
+		}
 
 	uint32		forces
 		uint32		focus_flags
@@ -74,13 +88,21 @@ Contains general info about the map such as it's name, loading screen title/text
 
 # Explanation  
 	uint32		format_version  
-The version number where 18 is for RoC and 25 is for TFT  
+| Format | Game |
+|--------|------|
+| 18     | RoC  |
+| 25     | TFT  |
+| 28     | 1.31 |
+| 31     | 1.32 |
 
 	uint32		map_version
 The map version which is incremented by one in the editor for everytime the map is saved
 
-	uint32		editor_version
-The version of the editor that the map was last saved with.
+	uint32		editor_version;
+	uint32		game_version_major;
+	uint32		game_version_minor;
+	uint32		game_version_patch;
+	uint32		game_version_build;
 
 	c_string	name  
 The map it's name used for displaying ingame. Before the map has fully downloaded the filename is shown instead.
@@ -97,7 +119,8 @@ Shown in the map preview window in the game browser
 ?
 
 	uint32		flags
-	The flags for the map where the values are:
+
+The flags for the map where the values are:
 
 > 0x0001: hide minimap in preview screens  
 > 0x0002: modify ally priorities  
@@ -113,10 +136,15 @@ Shown in the map preview window in the game browser
 > 0x0800: show water waves on cliff shores  
 > 0x1000: show water waves on rolling shores  
 
-With the following being version >25 only  
+With the following being version >=25 only  
 > 0x2000: unknown  
 > 0x4000: unknown  
-> 0x8000: unknown  
+> 0x8000: item classification  
+> 0x10000: water tinting
+
+With the following being version >=31 only 
+> 0x20000: accurate probability for calculations  
+> 0x40000: custom ability skins
 
 	char		tileset
 
@@ -144,6 +172,10 @@ The map tileset which can be one as defined in the specification for war3map.w3e
 	uint8		fog_color_blue
 	uint8		fog_color_alpha
 
+	uint32		script_type
+
+0 for Jass and 1 for Lua
+
 	uint32		weather_id
 	c_string	custom_sound_environment
 	uint8		custom_light_tileset
@@ -163,6 +195,8 @@ The map tileset which can be one as defined in the specification for war3map.w3e
 		float		starting_position_y
 		uint32		ally_low_priorities_flag
 		uint32		ally_high_priorities_flag
+		uint32		enemy_low_priorities_flags
+		uint32		enemy_high_priorities_flags
 
 	uint32		forces
 		uint32		focus_flags
@@ -178,11 +212,3 @@ The map tileset which can be one as defined in the specification for war3map.w3e
 	uint32		available_tech
 		uint32		player_flags
 		char[4]		id
-
-# Other Info
-Editor version to game version table  
-
-| Warcraft Version | Editor Version |
-|------------------|----------------|
-| 1.30             | 6061           |
-| 1.31 PTR         | 6072           |
