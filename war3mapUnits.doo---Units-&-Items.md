@@ -10,13 +10,13 @@ And then units times a variable sized block with minimum size of 111 bytes:
 
 	char[4]		unit_ID
 	int32		variation
-	float		x_position
-	float		y_position
-	float		z_position
-	float		rotation_angle
-	float		x_scale
-	float		y_scale
-	float		z_scale
+	float		coordinate X
+	float		coordinate Y
+	float		coordinate Z
+	float		rotation angle
+	float		scale X
+	float		scale Y
+	float		scale Z
 	int8		flags
 	int32		player number
 	int8 		unknown
@@ -69,7 +69,7 @@ The constant string "W3do" at the start of the war3map.w3e file used to identify
 The version. 7 for RoC and 8 for TFT
 
 	int32		subversion
-Seems to always be 0
+11 for tft?
 
 	int32		units
 The amount of units in the map
@@ -91,7 +91,7 @@ The angle which the unit faces.
 	float		scale X
 	float		scale Y
 	float		scale Z
-The scale of the placed unit/item. It seems like the editor fully ignores this field so setting it doesn't change anything.
+The scale of the places unit/item.
 
 	int8		flags
 
@@ -107,12 +107,12 @@ The owner of the unit. This is 0 indexed so player 0 is Red.
 These two bytes are completely unknown.
 
 	int32		health
-The health percentage between 0 to 100. -1 is default and is the same as 100.
-
 	int32		mana
-The mana of the unit in absolute amount.
+The health/mana of the unit (absolute or percentage?). -1 to use default (default being 100% hp/mp?)
 
 	int32		item_table_pointer
+Present when subversion >= 11
+
 If -1		No item table used
 If >= 0		The item table with this number will be dropped on death
 
@@ -132,7 +132,7 @@ The % chance of this item to drop
 ?. Default is 12500
 
 	float		target_acquisition
-This value is -1 for normal range (800) and -2 for camp(200). Unsure why it is a float.
+?. -1 = normal, -2 = camp
 
 	int32		hero_level
 The level of the hero. Set to 1 for non hero units and items
@@ -140,6 +140,8 @@ The level of the hero. Set to 1 for non hero units and items
 	int32		strength
 	int32		agility
 	int32		intelligence
+Present when subversion >= 11
+
 The str/agi/int of the hero. Set to 0 to use the default.
 
 	int32		inventory_items
