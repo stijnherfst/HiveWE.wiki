@@ -1,4 +1,4 @@
-The file contains the defenitions for all doodads including destructibles.
+The file contains the definitions for all doodads including destructables.
 
 # Format
 
