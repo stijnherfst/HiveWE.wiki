@@ -2,7 +2,9 @@ In this document I will ramble a bit regarding MDX animation. I will not go into
 ![](https://cdn.discordapp.com/attachments/409487432153825281/727290230243328181/unknown.png)
 
 
-### Interesting facts
+# Interesting facts
+
+## Vertex Weights
 
 When writing an animation system you will usually have several limitations to improve performance and make the implementation easier. For instance how many bones a vertex can be attached to. In theory WC3 classic does not have a limit on this, but in practice there are no models with vertices attached to more than 9 bones as can be seen in the graph.  
 ![](https://cdn.discordapp.com/attachments/409487432153825281/727957888152371270/unknown.png)  
@@ -36,3 +38,14 @@ There are four models in the game with more than 255 bones:
 	1.32.x/ui\glues\singleplayer\nightelf_exp\nightelf_exp.mdx
 
 None of them HD models ofcourse as Reforged supports a maximum of 255 bones per MDX model.
+
+## Blend Mode Distribution
+Had a feeling that Reforged models use transparent blendmodes less so I checked. 0/1 can be used in opaque drawing, 2 and up are transparent. The comparison is not entirely fair as the "classic" graph contains some ui elements and such, but it can still provide some insights.
+![](https://cdn.discordapp.com/attachments/311662737015046144/728367113131261982/unknown.png)
+![](https://cdn.discordapp.com/attachments/311662737015046144/728367169078951946/unknown.png)  
+We can see that Reforged doesn't use blendmode 5 and 6 at all. Them being:  
+
+	5: gl->glBlendFunc(GL_ZERO, GL_SRC_COLOR);
+	6: gl->glBlendFunc(GL_DST_COLOR, GL_SRC_COLOR);
+
+Furthermore we can see that blendmode 0 and 1 are very popular. 0 being completely opaque and 1 being effectively 1 bit alpha (on/off). The big number for columns 0 and 1 can be explained by Reforged having 3 layers for **every** material. These 3 layers are the albedo texture, a normal map and ORM map (occlusion, roughness, and metallic). These three layers are very probably drawn in a single pass compared to the classic layers which are drawn separately (but maybe this changed in Reforged).
