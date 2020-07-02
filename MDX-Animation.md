@@ -40,7 +40,8 @@ There are four models in the game with more than 255 bones:
 None of them HD models ofcourse as Reforged supports a maximum of 255 bones per MDX model.
 
 ## Blend Mode Distribution
-Had a feeling that Reforged models use transparent blendmodes less so I checked. 0/1 can be used in opaque drawing, 2 and up are transparent. The comparison is not entirely fair as the "classic" graph contains some ui elements and such, but it can still provide some insights.
+Had a feeling that Reforged models use transparent blendmodes less so I checked. 0/1 can be used in opaque drawing, 2 and up are transparent. The comparison is not entirely fair as the "classic" graph contains some ui elements and such, but it can still provide some insights.  
+
 ![](https://cdn.discordapp.com/attachments/311662737015046144/728367113131261982/unknown.png)
 ![](https://cdn.discordapp.com/attachments/311662737015046144/728367169078951946/unknown.png)  
 We can see that Reforged doesn't use blendmode 5 and 6 at all. Them being:  
