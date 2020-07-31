@@ -108,7 +108,7 @@ This is either 0, or equal to the original object ID or equal to the new object 
 | Extension | Object Type   | Object IDs                 | Mod IDs                                          | Optional Ints |
 |-----------|---------------|----------------------------|--------------------------------------------------|---------------|
 | .w3u      | Units         | Units\UnitData.slk         | Units\UnitMetaData.slk                           | No            |
-| .w3t      | Items         | Units\ItemData.slk         | Units\UnitMetaData.slk (those where useItem = 1) | No            |
+| .w3t      | Items         | Units\ItemData.slk         | Units\UnitMetaData.slk (where useItem = 1)       | No            |
 | .w3b      | Destructables | Units\DestructableData.slk | Units\DestructableMetaData.slk                   | No            |
 | .w3d      | Doodads       | Doodads\Doodads.slk        | Doodads\DoodadMetaData.slk                       | Yes           |
 | .w3a      | Abilities     | Units\AbilityData.slk      | Units\AbilityMetaData.slk                        | Yes           |
