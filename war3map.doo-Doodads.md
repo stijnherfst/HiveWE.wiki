@@ -20,6 +20,9 @@ And then doodads_count doodad structures of variable length (usually 50 bytes).
 	float		x_scale
 	float		y_scale
 	float		z_scale
+	if (game_version >= 1.32) {
+		char[4]		skin_id
+	}
 	uint8		flags
 	uint8		life
 	uint32		item_table_pointer
