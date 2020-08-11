@@ -15,8 +15,9 @@ Pathing: [war3map.wpm](https://github.com/stijnherfst/HiveWE/wiki/war3map.wpm-Pa
 Doodads: [war3map.doo](https://github.com/stijnherfst/HiveWE/wiki/war3map.doo-Doodads)  
 Units & Items: [war3mapUnits.doo](https://github.com/stijnherfst/HiveWE/wiki/war3mapUnits.doo---Units-&-Items)  
 Regions: [war3map.w3r](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3r-Regions)  
-Map Information [war3map.w3i](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3i---Map-Information)  
-Triggers [war3map.wtg](https://github.com/stijnherfst/HiveWE/wiki/war3map.wtg-Triggers)
+Map Information [war3map.w3i](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3i---Map-Info)  
+Triggers [war3map.wtg](https://github.com/stijnherfst/HiveWE/wiki/war3map.wtg-Triggers)  
+Modifications [war3map.w3*](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3*-Modifications)
 
 # HiveWE Custom Formats
 The following formats are made for HiveWE or general use. 
