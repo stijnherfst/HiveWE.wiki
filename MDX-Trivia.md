@@ -1,4 +1,4 @@
-In this document I will ramble a bit regarding MDX animation. I will not go into file loading as an excellent MDX specification and guide on how to read the model into memory can be found [here](https://www.hiveworkshop.com/threads/mdx-specifications.240487/).  
+In this document I will ramble a bit regarding MDX animation trivia. I will not go into file loading as an excellent MDX specification and guide on how to read the model into memory can be found [here](https://www.hiveworkshop.com/threads/mdx-specifications.240487/).  
 ![](https://cdn.discordapp.com/attachments/409487432153825281/727290230243328181/unknown.png)
 
 
