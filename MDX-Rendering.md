@@ -1,0 +1,49 @@
+This document describes MDX rendering for both SD and HD modes. The MDX format is fairly complex to load and render. For a binary specification of MDX you can refer to this [excellent description](https://www.hiveworkshop.com/threads/mdx-specifications.240487/) by GhostWolf.
+
+The rendering mode (SD/HD) of a model can differ per geoset as it is dependent on the material. Thus, it is possible to have a model that is partially SD and partially HD such as the following ogre:
+
+![SD/HD fusion](http://g2f.nl/0lyf4e6)
+
+If a material has a shader then it is rendered in HD mode, otherwise it is rendered in SD mode.
+
+# HD
+## Materials and Layers
+In HD mode only the first 6 layers are used for actual rendering. They have to be in the right order which is
+
+0. Diffuse
+1. Normal
+2. ORM
+3. Emissive
+4. Teamcolor
+5. Environment
+
+Except for layer 0, all blendmodes, static alphas and any other properties seem to be ignored. It seems that HD mode layer 0 supports all the flags such as TwoSided and NoDepthTest.
+
+To efficiently render HD materials you should have a shader that takes in the 6 layer textures instead of doing 6 individual draw calls for every layer.
+
+### Diffuse
+The diffuse textures are simple [S3TC DXT3/DXT5](https://en.wikipedia.org/wiki/S3_Texture_Compression) textures and your image loading library should easily handle that. It is also possible to directly upload the texture data to the GPU without decompression as most GPUs can use the compressed data natively. The relevant OpenGL function for this is `glCompressedTexImage2D`
+
+### Normal
+The normal maps are two channel red green [3Dc/DXN/BC5](https://en.wikipedia.org/wiki/3Dc) textures. Again you can upload these directly to the GPU without decompression. Using the model tangents you can then construct a TBN matrix which you multiply with the light direction in the vertex shader to get the tangent light direction. Then in the fragment shader you sample the normal texture and reconstruct the third (blue) component using the fact that the 3D vector they form should have a total length of 1.
+```cpp
+vec2 texel = texture(normal, UV).rg;
+vec3 normal = vec3(texel, sqrt(1.f - texel.x * texel.x - texel.y * texel.y));
+``` 
+Then you can dot product this with the tangent light direction to get the final contribution. We add some ambient light because otherwise we would get totally dark sides.
+```cpp
+float contribution = (dot(normal, tangent_light_direction) + 1.f) * 0.5f;
+color.rgb *= clamp(contribution + 0.3f, 0.f, 1.f);
+```
+
+### ORM
+The orm map has three channels which are occlusion, roughness and metalness.
+
+### Emissive
+?
+
+### Teamcolor
+A replaceable texture supposed to represent teamcolor. Since its a solid color you don't need to use a texture per se and can just use a uniform or pass it in a buffer.
+
+### Environment
+A texture used for the shiny stuff when the ORM texture has metalness.
