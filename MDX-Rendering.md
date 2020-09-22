@@ -1,6 +1,6 @@
 This document describes MDX rendering for both SD and HD modes. The MDX format is fairly complex to load and render. For a binary specification of MDX you can refer to this [excellent description](https://www.hiveworkshop.com/threads/mdx-specifications.240487/) by GhostWolf.
 
-The rendering mode (SD/HD) of a model can differ per geoset as it is dependent on the material. Thus, it is possible to have a model that is partially SD and partially HD such as the following ogre:
+The rendering mode (SD/HD) of a model can differ per geoset as it is dependent on the material. Thus, it is possible to have a model that is partially SD and partially HD such as the following ogre (image by Retera):
 
 ![SD/HD fusion](http://g2f.nl/0lyf4e6)
 
