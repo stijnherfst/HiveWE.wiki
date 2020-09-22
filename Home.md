@@ -19,8 +19,8 @@ Map Information [war3map.w3i](https://github.com/stijnherfst/HiveWE/wiki/war3map
 Triggers [war3map.wtg](https://github.com/stijnherfst/HiveWE/wiki/war3map.wtg-Triggers)  
 Modifications [war3map.w3*](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3*-Modifications)
 
-# HiveWE Custom Formats
-The following formats are made for HiveWE or general use. 
- 
-Import Directories: [war3map.dir](https://github.com/stijnherfst/HiveWE/wiki/war3map.dir---Import-Directories)
+# MDX Series
+MDX Rendering [Rendering](https://github.com/stijnherfst/HiveWE/wiki/MDX-Rendering)  
+MDX Trivia [Trivia](https://github.com/stijnherfst/HiveWE/wiki/MDX-Trivia)  
+Retera MDX [Retera](https://github.com/stijnherfst/HiveWE/wiki/MDX-Animation-Retera)  
 
