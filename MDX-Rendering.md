@@ -6,6 +6,12 @@ The rendering mode (SD/HD) of a model can differ per geoset as it is dependent o
 
 If a material has a shader then it is rendered in HD mode, otherwise it is rendered in SD mode.
 
+# SD
+## Materials and Layers
+Every material can seem to have any number of layers each with their own blendmode and properties such as TwoSided. Only the first layer is taken into account when sorting for transparency. So if the blendmode for layer 0 is either None or Transparent then the material is considered opaque. If the blendmode is any of the others such as Blend or Additive then it is considered transparent.
+
+Afaict the only way to draw SD geosets is doing a draw call for every single layer in the geoset its material.
+
 # HD
 ## Materials and Layers
 In HD mode only the first 6 layers are used for actual rendering. They have to be in the right order which is
