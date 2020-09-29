@@ -4,16 +4,18 @@ The rendering mode (SD/HD) of a model can differ per geoset as it is dependent o
 
 ![SD/HD fusion](http://g2f.nl/0lyf4e6)
 
-If a material has a shader then it is rendered in HD mode, otherwise it is rendered in SD mode.
+If a material has a (valid?) shader then it is rendered in HD mode, otherwise it is rendered in SD mode.
 
-# SD
-## Materials and Layers
+# GeosetAnimation
+Some rendering implementations use an alpha of 0.75 for a geoset as a cutoff where they hide the geoset entirely, but this is not correct. Geoset alphas do not have a cutoff. 
+
+# Materials and Layers
+## SD
 Every material can seem to have any number of layers each with their own blendmode and properties such as TwoSided. Only the first layer is taken into account when sorting for transparency. So if the blendmode for layer 0 is either None or Transparent then the material is considered opaque. If the blendmode is any of the others such as Blend or Additive then it is considered transparent.
 
 Afaict the only way to draw SD geosets is doing a draw call for every single layer in the geoset its material.
 
-# HD
-## Materials and Layers
+## HD
 In HD mode only the first 6 layers are used for actual rendering. They have to be in the right order which is
 
 0. Diffuse
