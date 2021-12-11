@@ -149,7 +149,7 @@ Used to identify which format the file is.
 
 	int32		library_count
 
-Includes both existing and deleted libraries. As to what they even are BogdanW3 sais: "They work almost like map headers for all intents and purposes, but they were likely meant to be exportable and importable between maps"
+Includes both existing and deleted libraries. As to what they even are, BogdanW3 said: "They work almost like map headers for all intents and purposes, but they were likely meant to be exportable and importable between maps"
 
 	int32		deleted_library_count
 	for each deleted_library {
@@ -194,7 +194,6 @@ Includes both existing and deleted comments
 The last byte is 00 instead of 04
 
 	}
-
 
 	int32		custom_script_count
 
