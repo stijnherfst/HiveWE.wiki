@@ -1,4 +1,4 @@
-The wtg file contains the definition of variables, triggers and the contents of gui triggers. Refer to war3map.wtc for jass code.
+The wtg file contains the definition of variables, triggers and the contents of gui triggers. Refer to war3map.wct for jass code.
 
 Triggers, comments and scripts can be in any order so check the classifier and disregard the order given below.
 (it seems all three have the same format so trigger format has been copied for scripts and comments which may be incorrect)
@@ -14,10 +14,18 @@ For the legacy pre 1.31 specification see [this](http://www.wc3c.net/tools/specs
 	char[4]		magic_number
 	int32		format_version
 	int32 		game_version
-	int32		?
-	int32		?
-	int32		?
-	int32		?
+
+	int32		header_count
+	int32		deleted_header_count
+	for each deleted_header {
+		int32		header_id
+	}
+
+	int32		library_count
+	int32		deleted_library_count
+	for each deleted_library {
+		int32		library_id
+	}
 	
 	int32		category_count
 	int32		deleted_category_count
@@ -51,7 +59,7 @@ For the legacy pre 1.31 specification see [this](http://www.wc3c.net/tools/specs
 
 	int32		?
 	int32		?
-	int32		?
+	int32		trigger_definition_version
 	int32		existing_variables_count
 
 	for each existing_variable {
@@ -68,25 +76,15 @@ For the legacy pre 1.31 specification see [this](http://www.wc3c.net/tools/specs
 		int32		parent_category_id
 	}
 
-	int32		element_count
-	int32		?
-	int32		?
-	string		map_name
-	int32		?
-	int32		?
-	if game_version == 7 {
-		int32		?
-	}
-
-	for each element_count - 1 {
+	for each element_count {
 		int32		classifier
-		if category {
+		if header/library/category {
 			int32		category_id
-			string		category_Name
+			string		category_name
 			if game_version == 7 {
 				int32		is_comment
 			}
-			int32		?
+			int32		is_expanded
 			int32		parent_category_id
 		}
 		if trigger/comment/script {
@@ -140,10 +138,26 @@ Used to identify which format the file is.
 4 -> RoC  
 7 -> TFT
 
-	int32		?
-	int32		?
-	int32		?
-	int32		?
+	int32		header_count
+
+	Includes both existing and deleted headers. (Map script headers?)
+
+	int32		deleted_header_count
+	for each deleted_header {
+		int32		header_id
+	}
+
+	int32		library_count
+
+Includes both existing and deleted libraries. As to what they even are BogdanW3 sais: "They work almost like map headers for all intents and purposes, but they were likely meant to be exportable and importable between maps"
+
+	int32		deleted_library_count
+	for each deleted_library {
+		int32		library_id
+
+last byte is 00 instead of 01
+
+	}
 	
 	int32		category_count
 
@@ -194,8 +208,6 @@ The last byte is 00 instead of 05
 
 	}
 
-0 and 1 were observed values
-
 	int32		variable_count
 
 Includes both existing and deleted variables
@@ -216,9 +228,9 @@ The last byte is 00 instead of 06
 
 0 always observed
 
-	int32		?
+	int32		trigger_definition_version
 
-2 always observed
+Unconfirmed, seems to be 1 in ROC, 2 in TFT
 
 	int32		existing_variables_count
 
@@ -247,52 +259,34 @@ Last byte always 06
 
 	int32		element_count
 
-map header + category_count + trigger_count + comment_count + custom_script_count + variable_count
+map header + library_count + category_count + trigger_count + comment_count + custom_script_count + variable_count
 
-	int32		?
-
-1 always observed
-
-	int32		?
-
-0 always observed
-
-	string		map_name
-	int32		?
-
-0 always observed
-
-	int32		?
-
-0 always observed
-
-	int32		?
-
-FF FF FF FF always observed
-
-Version 7 only
-
-	for each category/trigger/comment/script/variable {
+	for each map_header/library/category/trigger/comment/script/variable {
 		int32		classifier
 
-category:		4
+header:			1  
+library:		2  
+category:		4  
 trigger: 		8  
 comment: 		16  
 custom script	32  
 variable:		64
 
-		if category {
+		if header/library/category {
 			int32		category_id
 
-Last byte always 02
+Last byte is:  
+header:			00
+library:		01
+categry:		02
 
-			string		category_Name
+			string		category_name
 			if game_version == 7 {
 				int32		is_comment
 			}
-			int32		?
+			int32		is_expanded
 
-0 and 1 were observed
+Whether the folder was expanded in the trigger editor at the time of saving.
 
 			int32		parent_category_id
 
@@ -313,12 +307,11 @@ Always 0 for trigger and custom script
 Last byte for every type is:  
 trigger: 		03  
 comment: 		04  
-
-Version 7 only
+script:			05
 
 			int32		is_enabled
 
-Always 1 for comments, variable for triggers and custom script
+Always 1 for comments, differing for triggers and custom script
 
 			int32		is_custom_script
 
