@@ -13,6 +13,15 @@ The following structure 2 times.
 	for each object {
 		char[4]		original_id
 		char[4]		modified_id
+
+		if format_version == 3 {
+			uint32		unknowns_count
+
+			for each unknown {
+				uint32		unknown
+			}
+		}
+
 		uint32		modifications_count
 
 		for each modification {
@@ -20,8 +29,8 @@ The following structure 2 times.
 			uint32		variable_type
 
 			if optional_ints {
-				uint32_t level_variation
-				uint32_t data_pointer
+				uint32 level_variation
+				uint32 data_pointer
 			}
 
 			if variable_type == 0 {
@@ -36,14 +45,14 @@ The following structure 2 times.
 				c_string	value
 			}
 
-			uint32		unknown1
+			char[4]		end_token
 		}
 	}
 
 # Explanation  
 	uint32		format_version
 
-1 or 2
+1 or 2 or 3
 
 	uint32		object_count
 	
@@ -55,6 +64,13 @@ Always one of the base units/items/abilities/... as defined by Blizzard.
 		char[4]		modified_id
 
 If we are reading the first table then this is always 0. If we are reading the second table then this is the new custom ID.
+
+		uint32		unknowns_count
+
+		for each unknown {
+			uint32		unknown
+
+We do not know what this does yet. Perhaps something to do with SD/HD/locale?
 
 		uint32		modifications_count
 
@@ -76,11 +92,11 @@ A modification id from one of the xxxMetaData.slk files. You can use this to map
 
 Some types of objects use optional ints to specify things like variations or levels. See the table at the bottom.
 
-				uint32_t level_variation
+				uint32 level_variation
 
 In the ability and upgrade file this is the level of the ability/upgrade, in the doodads file this is the variation, set to 0 if the object doesn't have more than one level/variation.
 
-				uint32_t data_pointer
+				uint32 data_pointer
 
 In reality this is only used in the ability file for values that are originally stored in one of the Data columns in AbilityData.slk, this int tells the game to which of those columns the value resolves (0 = A, 1 = B, 2 = C, 3 = D, 4 = F, 5 = G, 6 = H), for example if the change applies to the column DataA3 the level int will be set to 3 and the data pointer to 0
 
@@ -98,7 +114,7 @@ In reality this is only used in the ability file for values that are originally 
 				c_string	value
 			}
 
-			uint32		unknown1
+			char[4]		end_token
 
 This is either 0, or equal to the original object ID or equal to the new object ID of the current object. When reading files you can use this to check if the format is correct, when writing a file you should use the new object ID of the current object here. From testing I have concluded that this field is not really used in the World Editor or the game so you can safely set it to 0.
 
