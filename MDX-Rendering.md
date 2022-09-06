@@ -1,6 +1,11 @@
-This document describes MDX rendering for both SD and HD modes. The MDX format is fairly complex to load and render. For a binary specification of MDX you can refer to this [excellent description](https://www.hiveworkshop.com/threads/mdx-specifications.240487/) by GhostWolf.
+This document describes MDX rendering for both SD and HD modes. The MDX format is fairly complex to load and render. For a binary specification of MDX you can refer to this [excellent description](https://www.hiveworkshop.com/threads/mdx-specifications.240487/) by GhostWolf (Note that it is not up-to-date for MDX version 1100 found in WC3 1.33).
 
-The rendering mode (SD/HD) of a model can differ per geoset as it is dependent on the material. Thus, it is possible to have a model that is partially SD and partially HD such as the following ogre (image by Retera):
+
+The rendering mode (SD/HD) of a model can differ between
+- V900, V1000: geoset
+- V1100: layer  
+
+Thus, it is possible to have a model that is partially SD and partially HD such as the following ogre (image by Retera):
 
 ![SD/HD fusion](http://g2f.nl/0lyf4e6)
 
@@ -11,11 +16,11 @@ Some rendering implementations use an alpha of 0.75 for a geoset as a cutoff whe
 
 # Materials and Layers
 ## SD
-Every material can seem to have any number of layers each with their own blendmode and properties such as TwoSided. Only the first layer is taken into account when sorting for transparency. So if the blendmode for layer 0 is either None or Transparent then the material is considered opaque. If the blendmode is any of the others such as Blend or Additive then it is considered transparent.
+Every material can have any number of layers each with their own blendmode and properties such as TwoSided. Only the first layer is taken into account when sorting for transparency. So if the blendmode for layer 0 is either None or Transparent then the material is considered opaque. If the blendmode is any of the others such as Blend or Additive then it is considered transparent.
 
 Afaict the only way to draw SD geosets is doing a draw call for every single layer in the geoset its material.
 
-## HD
+## HD V900/V1000
 In HD mode only the first 6 layers are used for actual rendering. They have to be in the right order which is
 
 0. Diffuse
@@ -28,6 +33,17 @@ In HD mode only the first 6 layers are used for actual rendering. They have to b
 Except for layer 0, all blendmodes, static alphas and any other properties seem to be ignored. It seems that HD mode layer 0 supports all the flags such as TwoSided and NoDepthTest.
 
 To efficiently render HD materials you should have a shader that takes in the 6 layer textures instead of doing 6 individual draw calls for every layer.
+
+## HD V1100
+
+The new MDX version no longer separates the different PBR textures into layers. Every layer now has a list of texture IDs instead of just one texture ID. A SD layer will only refer to a single texture instead. This allows HD models to have multiple layers per geoset like SD geosets do. The textures in the layer textures array are still in the following order:
+
+0. Diffuse
+1. Normal
+2. ORM
+3. Emissive
+4. Teamcolor
+5. Environment
 
 ### Diffuse
 The diffuse textures are simple [S3TC DXT3/DXT5](https://en.wikipedia.org/wiki/S3_Texture_Compression) textures and your image loading library should easily handle that. It is also possible to directly upload the texture data to the GPU without decompression as most GPUs can use the compressed data natively. The relevant OpenGL function for this is `glCompressedTexImage2D`
