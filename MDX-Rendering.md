@@ -2,14 +2,15 @@ This document describes MDX rendering for both SD and HD modes. The MDX format i
 
 
 The rendering mode (SD/HD) of a model can differ between
-- V900, V1000: geoset
-- V1100: layer  
+- V900, V1000: geosets
+- V1100: layers  
 
 Thus, it is possible to have a model that is partially SD and partially HD such as the following ogre (image by Retera):
 
 ![SD/HD fusion](http://g2f.nl/0lyf4e6)
 
-If a material has a (valid?) shader then it is rendered in HD mode, otherwise it is rendered in SD mode.
+(v900/v1000) If a material has a (valid?) shader then it is rendered with that shader, otherwise it is rendered in SD mode.
+(v1100) If a layer has the hd flag set, it will be rendered in HD mode, otherwise it is rendered in SD mode.
 
 # GeosetAnimation
 Some rendering implementations use an alpha of 0.75 for a geoset as a cutoff where they hide the geoset entirely, but this is not correct. Geoset alphas do not have a cutoff. 
@@ -36,7 +37,7 @@ To efficiently render HD materials you should have a shader that takes in the 6 
 
 ## HD V1100
 
-The new MDX version no longer separates the different PBR textures into layers. Every layer now has a list of texture IDs instead of just one texture ID. A SD layer will only refer to a single texture instead. This allows HD models to have multiple layers per geoset like SD geosets do. The textures in the layer textures array are still in the following order:
+The new MDX version no longer separates the different PBR textures into layers. Every layer now has a list of textures (with id and optionally KMTF) instead of just one texture ID per layer. An SD layer will still only refer to a single texture. This allows HD models to have multiple layers per geoset like SD geosets do. The textures in the layer textures array are still in the following order:
 
 0. Diffuse
 1. Normal
@@ -46,7 +47,7 @@ The new MDX version no longer separates the different PBR textures into layers. 
 5. Environment
 
 ### Diffuse
-The diffuse textures are simple [S3TC DXT3/DXT5](https://en.wikipedia.org/wiki/S3_Texture_Compression) textures and your image loading library should easily handle that. It is also possible to directly upload the texture data to the GPU without decompression as most GPUs can use the compressed data natively. The relevant OpenGL function for this is `glCompressedTexImage2D`
+The diffuse textures are simple [S3TC DXT1/DXT5](https://en.wikipedia.org/wiki/S3_Texture_Compression) textures and your image loading library should easily handle that. It is also possible to directly upload the texture data to the GPU without decompression as most GPUs can use the compressed data natively. The relevant OpenGL function for this is `glCompressedTexImage2D`
 
 ### Normal
 The normal maps are two channel red green [3Dc/DXN/BC5](https://en.wikipedia.org/wiki/3Dc) textures. Again you can upload these directly to the GPU without decompression. Using the model tangents you can then construct a TBN matrix which you multiply with the light direction in the vertex shader to get the tangent light direction. vInstance being your mat4 with the object its translation/rotation/scale.
@@ -72,13 +73,13 @@ color.rgb *= clamp(lambert + 0.1, 0.f, 1.f);
 ```
 
 ### ORM
-The orm map has three channels which are occlusion, roughness and metalness.
+The orm map has three channels which are occlusion, roughness and metalness. Occlusion seems to be unused by the game at this time, while the other two channels are probably used like in standard OpenGL ORM maps.
 
 ### Emissive
-?
+Regular emission map, just gets added to the color value
 
 ### Teamcolor
 A replaceable texture supposed to represent teamcolor. Since its a solid color you don't need to use a texture per se and can just use a uniform or pass it in a buffer.
 
 ### Environment
-A texture used for the shiny stuff when the ORM texture has metalness.
+A texture used for the reflective and shiny stuff when the ORM texture has metalness.
