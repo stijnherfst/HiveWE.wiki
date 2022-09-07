@@ -3,6 +3,9 @@ They all have one format in common. They have an initial int and then there are 
 Both look the same. The first table is the original table (Standard Objects by Blizzard).
 The second table contains the user created objects (Custom units / items / abilities …)
 
+1.33 has added a second set of these files, war3mapSkin.w3*, which follow the same format,
+and are probably used to store "netsafe" fields, since these new files aren't in map_crc
+
 # Format
 	uint32		format_version
 
@@ -14,7 +17,7 @@ The following structure 2 times.
 		char[4]		original_id
 		char[4]		modified_id
 
-		if format_version == 3 {
+		if format_version >= 3 {
 			uint32		unknowns_count
 
 			for each unknown {
