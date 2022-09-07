@@ -17,6 +17,9 @@ And then units times a variable sized block with minimum size of 111 bytes:
 	float		scale X
 	float		scale Y
 	float		scale Z
+	if (game_version >= 1.32) {
+		char[4]		skin_id
+        }
 	int8		flags
 	int32		player number
 	int8 		unknown
