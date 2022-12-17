@@ -17,7 +17,7 @@ Units & Items: [war3mapUnits.doo](https://github.com/stijnherfst/HiveWE/wiki/war
 Regions: [war3map.w3r](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3r-Regions)  
 Map Information [war3map.w3i](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3i---Map-Info)  
 Triggers [war3map.wtg](https://github.com/stijnherfst/HiveWE/wiki/war3map.wtg-Triggers)  
-Modifications [war3map.w3*](https://github.com/stijnherfst/HiveWE/wiki/war3map.w3*-Modifications)
+Modifications [war3map(Skin).w3*](https://github.com/stijnherfst/HiveWE/wiki/war3map(skin).w3*-Modifications)
 
 # MDX Series
 MDX Rendering [Rendering](https://github.com/stijnherfst/HiveWE/wiki/MDX-Rendering)  
