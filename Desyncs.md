@@ -6,4 +6,4 @@ This is a list of things that can cause a desync. These are not caused by HiveWE
 3. Frames are cached between maps, so if you create a frame before loading your .toc it can create the frame for some people but not others.
 
 **1.36.0 (and potentially later)**
-1. In Lua mode, using StartTimerBJ and bj_lastStartedTimer will cause desyncs. This also means that the GUI `Countdown Timer - Start Timer` will desync. Use `TimerStart()` in a custom script block instead.
+1. In Lua mode, using `StartTimerBJ` and `bj_lastStartedTimer` will cause desyncs. This also means that the GUI `Countdown Timer - Start Timer` will desync. Use `TimerStart()` in a custom script block instead.
