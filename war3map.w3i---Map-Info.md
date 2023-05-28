@@ -178,7 +178,7 @@ The map version which is incremented by one in the editor for everytime the map 
 	}
 
 	c_string	name  
-The map it's name used for displaying ingame. Before the map has fully downloaded the filename is shown instead.
+The map its name displayed ingame. Before the map has fully downloaded the filename is shown instead.
 
 	c_string	author
 	c_string	description
