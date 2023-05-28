@@ -214,8 +214,8 @@ The flags for the map where the values are:
 > 0x1000: show water waves on rolling shores  
 
 format_version >=25 only:  
-> 0x2000: unknown (used fog on ground?)
-> 0x4000: unknown (supplement required?)
+> 0x2000: unknown (used fog on ground?)  
+> 0x4000: unknown (supplement required?)  
 > 0x8000: item classification  
 > 0x10000: water tinting
 
