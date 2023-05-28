@@ -1,6 +1,6 @@
 This is a list of things that can cause a desync. These are not caused by HiveWE, but having a list is handy.
 
-**1.32.10 (and potentially later)**
+**1.32.10 (and potentially later, credits to TriggerHappy)**
 1. The CreepCampPathingCellDistance gameplay constant will desync if players don't restart their game before playing your map.
 2. Creating objects outside of the main function in Lua is prone to desyncs. To lazily solve this I moved TSTL's module creation inside of the main function.
 3. Frames are cached between maps, so if you create a frame before loading your .toc it can create the frame for some people but not others.
