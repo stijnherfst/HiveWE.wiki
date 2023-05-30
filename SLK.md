@@ -36,12 +36,12 @@ Defines data for a cell.
 **Mandatory**
 * X
 
-The column where this line applies to. This field is mandatory, but is sometimes missing in the Blizzard SLK files.
+The column which this line applies to. This field is mandatory, but is sometimes missing in the Blizzard SLK files.
 
 **Optional**
 * Y
 
-The row where this line applies to. If this field is not present then the row of the last occuring Y field should be used.
+The row which this line applies to. If this field is not present then the row of the last occuring Y field should be used.
 
 * K
 
