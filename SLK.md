@@ -48,4 +48,4 @@ The row which this line applies to. If this field is not present then the row of
 The data for the cell. If the data is enclosed in quotes "data" then the data is a string. Otherwise it is a floating point number.
 
 	E
-The end of the file. Reading should stop immediatly.
+The end of the file. Reading should stop immediately.
