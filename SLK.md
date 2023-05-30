@@ -24,10 +24,10 @@ This Record defined the size of the table. In the case of Blizzard game data fil
 **Mandatory**
 * X  
 
-The amount of columns in the table.
+The number of columns in the table.
 * Y  
 
-The amount of rows in the table
+The number of rows in the table
 
 	C
 
