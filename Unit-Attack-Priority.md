@@ -16,3 +16,5 @@ From [Dr Super Good on the Hiveworkshop](https://www.hiveworkshop.com/threads/ne
 > The solution is simple. Instead of giving them to no controller, give them to a computer player controller. Even with no running AI script (just the slot set to computer) the computer player tactical AI is far superior to the reflexive tactical AI no controller uses. The computer tactical AI will have no problem attacking your farms to reach the units behind them. Even with riflemen firing on them they will waste no time ripping those farms down.
 
 When you cannot use computer slots but still want sane building targeting then you might have to trigger it. I've heard of people having success with this but have not tried this myself yet.
+
+attacking units > units that aren't workers > attacking workers > workers > attacking buildings > buildings > units attacking a friendly unit (e.g. attacking your own units makes the AI ignore the unit that's attacking unless it's the only remaining target)
