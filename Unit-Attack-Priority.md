@@ -1,7 +1,7 @@
 A loose collection of notes and quotes on unit attack priority. I ran into an issue where some zombies would not attack buildings when there were regular units behind it, even if the zombies had to take a large detour.
 
 1. The `Stats - Priority` field does **NOT** actually affect attack order priority. It changes the ordering of a selection group in the UI.
-2. Buildings without an attack are always ignored. You can add a hidden 0 damage attack with high cooldown
+2. Buildings without an attack are always ignored. You can add a hidden 1 damage attack with high cooldown
 3. Buildings with Fortified armor type are low(er) priority 
 4. Buildings without movespeed are low(er) priority. Assigning nonzero movespeed to a building causes the `Orc Burrows` ability to no longer attack. Furthermore, it produces funny buildings if `Can Flee` is enabled as buildings will run away (faster than their movespeed even).
 
