@@ -3,6 +3,7 @@ All the format descriptions are only written and kept up to date for the latest 
 
 # General
 [Desyncs](https://github.com/stijnherfst/HiveWE/wiki/Desyncs)
+[Unit Attack Priority](https://github.com/stijnherfst/HiveWE/wiki/Unit-Attack-Priority)
 
 # Loading Files
 
