@@ -9,7 +9,7 @@ As far as I know there is no easy way to have enemies kill nearby buildings with
 
 However, if you have computer players instead then a combination of some of the above might be sufficient as computer players have different attack priority game code.
 
-From [Dr Super Good on the Hiveworkshop](https://www.hiveworkshop.com/threads/need-some-help-units-are-not-atacking-the-buildings-if-buildings-block-path.268506/#post-2715637)
+From [Dr Super Good on the Hiveworkshop](https://www.hiveworkshop.com/threads/need-some-help-units-are-not-atacking-the-buildings-if-buildings-block-path.268506/#post-2715637)  
 
 > The reflexive (not computer controlled, possibly only neutral or no controller) tactical AI of units is such that if it is under attack by combat units it will ignore all buildings (especially without attack). Your Farm units cannot attack hence they are ignored as the AI tries to reach the attackers behind them. Giving them an attack solves part of the problem but nowhere near all (they will give off the odd attack but otherwise still dance around). I guess it assigns buildings a near 0 priority in this tactical AI so any unit nearby will be targeted instead unless completely blocked (cannot move) in which case it will attack buildings with attacks.
 
