@@ -17,4 +17,11 @@ From [Dr Super Good on the Hiveworkshop](https://www.hiveworkshop.com/threads/ne
 
 When you cannot use computer slots but still want sane building targeting then you might have to trigger it. I've heard of people having success with this but have not tried this myself yet.  
 
-attacking units > units that aren't workers > attacking workers > workers > attacking buildings > buildings > units attacking a friendly unit (e.g. attacking your own units makes the AI ignore the unit that's attacking unless it's the only remaining target)
+Priority order seems to be
+1. attacking units
+2. units that aren't workers
+3. attacking workers
+4. workers
+5. attacking buildings
+6. buildings
+7. units attacking a friendly unit (e.g. attacking your own units makes the AI ignore the unit that's attacking unless it's the only remaining target)
