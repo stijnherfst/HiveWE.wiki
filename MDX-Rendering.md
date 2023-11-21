@@ -83,3 +83,7 @@ A replaceable texture supposed to represent teamcolor. Since its a solid color y
 
 ### Environment
 A texture used for the reflective and shiny stuff when the ORM texture has metalness.
+
+# Open Questions
+- Does lighting apply to transparent layers?
+- Does the editor always play the stand animation and does it loop it even when it's set to non_looping
