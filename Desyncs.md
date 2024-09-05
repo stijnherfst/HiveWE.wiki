@@ -19,6 +19,7 @@ endif
 4. Frames are cached between maps, so if you create a frame before loading your .toc it can create the frame for some people but not others.
 5. (Unconfirmed) `local unitID = GetHandleId(unit)` is playing with fire, as this leads to desyncs in Lua (it definitely has different values between players, this then may have a cascading effect on what the GC collects)
 5. `GetRandomInt/Real/math.random` in a `GetLocalPlayer()` block will desync because the random generation is no longer in sync between players.
+6. Calling `ForForce` or `ForGroup` inside a `GetLocalPlayer()` block guarantees desync, Select group for player GUI action is such example
 
 ## Lua specific
 1. Creating objects outside of the main function in Lua is prone to desyncs. To lazily solve this I moved TSTL's module creation inside of the main function.
