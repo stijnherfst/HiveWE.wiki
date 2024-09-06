@@ -24,4 +24,4 @@ endif
 ## Lua specific
 1. Creating objects outside of the main function in Lua is prone to desyncs. To lazily solve this I moved TSTL's module creation inside of the main function.
 2. Using `StartTimerBJ` and `bj_lastStartedTimer` will cause desyncs. This also means that the GUI `Countdown Timer - Start Timer` will desync. Use `TimerStart()` in a custom script block instead.
-3. Iterating produces pairs but the order of iteration is not guaranteed so can differ per player.
+3. Looping table entries with `pairs` doesn't guarantee the order of entries is the same across multiple clients, therefore this can cause desyncs if you're handling sensitive game data/objects. To circumvent this, always make loopable tables with integer keys instead and use `ipairs`. Tables with non-integer keys are fine as long as you're not looping them.
