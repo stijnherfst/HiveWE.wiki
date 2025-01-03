@@ -90,10 +90,10 @@ The amount the model needs to be scaled by.
 	uint8		flags
 The flags keep some info on how the tree will behave. You can for instance have visible trees that you are able to walk through.
 
+(Old, incomplete)
 > 0 = Invisible and non-solid tree  
 > 1 = Visible but non-solid tree  
 > 2 = Normal tree (visible and solid)  
-> 6 = Normal tree with fixedZ (visible and solid, doesn't use terrain Z when moving)  
 
 (Update)
 This field seems to be bit-flags:
