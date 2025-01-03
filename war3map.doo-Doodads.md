@@ -96,7 +96,7 @@ The flags keep some info on how the tree will behave. You can for instance have 
 
 (Update)
 This field seems to be bitflags:
-> x & 0x01 == "in visible area" (thus visible)  
+> x & 0x01 == "in playable world area" (makes the tree visible)  
 > x & 0x02 == "not used in script" (not sure what this means internally, makes the tree solid)  
 > x & 0x04 == retain Z when moving  
 
