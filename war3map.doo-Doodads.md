@@ -96,9 +96,9 @@ The flags keep some info on how the tree will behave. You can for instance have 
 > 6 = Normal tree with fixedZ (visible and solid, doesn't use terrain Z when moving)  
 
 (Update)
-This field seems to be bitflags:
-> x & 0x01 == "not in playable world area" (makes the tree visible but non-solid)  
-> x & 0x02 == "not used in script" (not sure what this means internally, makes the tree solid)  
+This field seems to be bit-flags:
+> x & 0x01 == not in playable world area
+> x & 0x02 == not used in script
 > x & 0x04 == retain Z when moving  
 
 	uint8		life
