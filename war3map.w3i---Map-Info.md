@@ -158,7 +158,7 @@ Contains general info about the map such as it's name, loading screen title/text
 | 31     | 1.32 |
 
 	uint32		map_version
-The map version which is incremented by one in the editor for everytime the map is saved
+The map version which is incremented by one in the editor for every time the map is saved
 
 	uint32		editor_version;
 	if format_version >= 28 {
