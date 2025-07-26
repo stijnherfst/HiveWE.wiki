@@ -199,29 +199,38 @@ Camera bounds as defined in the war3map.j
 
 The flags for the map where the values are:
 
-> 0x0001: hide minimap in preview screens  
-> 0x0002: modify ally priorities  
-> 0x0004: melee map  
-> 0x0008: playable map size was large and has never been reduced to medium (?)  
-> 0x0010: masked area are partially visible  
-> 0x0020: fixed player setting for custom forces  
-> 0x0040: use custom forces  
-> 0x0080: use custom techtree  
-> 0x0100: use custom abilities  
-> 0x0200: use custom upgrades  
-> 0x0400: map properties menu opened at least once since map creation  
-> 0x0800: show water waves on cliff shores  
-> 0x1000: show water waves on rolling shores  
+> 0x000001: hide minimap in preview screens  
+> 0x000002: modify ally priorities  
+> 0x000004: melee map  
+> 0x000008: playable map size was large and has never been reduced to medium (?)  
+> 0x000010: masked area are partially visible  
+> 0x000020: fixed player setting for custom forces  
+> 0x000040: use custom forces  
+> 0x000080: use custom techtree  
+> 0x000100: use custom abilities  
+> 0x000200: use custom upgrades  
+> 0x000400: map properties menu opened at least once since map creation  
+> 0x000800: show water waves on cliff shores  
+> 0x001000: show water waves on rolling shores  
 
-format_version >=25 only:  
-> 0x2000: unknown (used fog on ground?)  
-> 0x4000: unknown (supplement required?)  
-> 0x8000: item classification  
-> 0x10000: water tinting
+format_version >= 25:  
+> 0x002000: unknown (used fog on ground?)  
+> 0x004000: expansion required
+> 0x008000: item classification  
+> 0x010000: water tinting
 
-format_version >=31 only:  
-> 0x20000: accurate probability for calculations  
-> 0x40000: custom ability skins
+format_version >= 31:  
+> 0x020000: accurate probability for calculations  
+> 0x040000: custom ability skins
+
+format_version >= 32:
+> 0x080000: overrides default zoom level  
+> 0x100000: overrides maximum zoom level  
+
+format_version >= 33:
+> 0x200000: overrides minimum zoom level  
+
+
 
 	char		tileset
 
