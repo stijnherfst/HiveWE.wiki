@@ -72,10 +72,12 @@ Contains general info about the map such as it's name, loading screen title/text
 			if format_version >= 31 {
 				uint32		supported_modes
 				uint32		game_data_version
-				if format_version >= 33 {
+				if format_version >= 32 {
 					uint32		default_zoom_override;
 					uint32		maximum_zoom_override;
-					uint32		minimum_zoom_override;
+					if format_version >= 33 {
+						uint32		minimum_zoom_override;
+					}
 				}
 			}
 		}	
@@ -294,10 +296,12 @@ Loading screen background number which is its index in the preset list (-1 = non
 			if format_version >= 31 {
 				uint32		supported_modes
 				uint32		game_data_version
-				if format_version >= 33 {
+				if format_version >= 32 {
 					uint32		default_zoom_override;
 					uint32		maximum_zoom_override;
-					uint32		minimum_zoom_override;
+					if format_version >= 33 {
+						uint32		minimum_zoom_override;
+					}
 				}
 			}
 		}	
