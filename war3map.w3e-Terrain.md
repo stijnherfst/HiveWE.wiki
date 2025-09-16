@@ -122,9 +122,6 @@ The tilepoint "water level" you see on the WE is given by:
 
 Where 8192 is the "ground zero" level, -89.6 is the water zero level. The water zero level is a variable value found in Water.slk * 128. So if it is -0,7 --> water_zero_level = -0,7 * 128 = -89.6.
 
-	4bits		ground_texture
-Which ground textures is used (dirt, grass, rock, etc...). This refers to one of the ground tilesets discussed earlier.
-
 	4bits		flags
 Flags values (shown as big endian):
 
@@ -133,11 +130,14 @@ Flags values (shown as big endian):
 > 0x0040 --> water flag (enable water)  
 > 0x0080 --> boundary flag 2 (used on "camera bounds" area. Usually set by the World Editor "boundary" tool.)  
 
-	5bits		ground_variation
-Which variation of the texture to use (bones, holes, etc...). This is to reduce the amount of repetition.
+	4bits		ground_texture
+Which ground textures is used (dirt, grass, rock, etc...). This refers to one of the ground tilesets discussed earlier.
 
 	3bits		cliff_variation
 Cliff variations seem to be allowed to be between the range 0 to 7. If the cliff variation model isn't available then the game will take the highest available one.
+
+	5bits		ground_variation
+Which variation of the texture to use (bones, holes, etc...). This is to reduce the amount of repetition.
 
 	4bits		cliff_texture
 Which cliff texture to use (dirt, grass, snow, etc...). While technically this should refer to one of the cliff tilesets discussed earlier the cliff tile list is actually ignored, the World Editor will simply add the cliff tiles for each tile in the ground tile list, if a cliff version of this ground tile exists.  
