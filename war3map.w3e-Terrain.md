@@ -21,10 +21,10 @@ Then width * height tilepoints, each 7 bytes long:
 
 	int16		ground_height
 	int16		water_height + boundary_flag
-	4bits		ground_texture
 	4bits		flags
-	5bits		ground_variation
+	4bits		ground_texture
 	3bits		cliff_variation
+	5bits		ground_variation
 	4bits		cliff_texture
 	4bits		layer_height
 
