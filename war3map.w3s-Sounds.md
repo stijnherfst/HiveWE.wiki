@@ -76,7 +76,11 @@ int: flags
 ```
 Flags values:
 > 0x01 -> looping sound
+
 > 0x02 -> 3D sound
+
 > 0x04 -> stop sound out of range (false if 3D sound is false)
+
 > 0x08 -> music
+
 > 0x10 -> custom imported
