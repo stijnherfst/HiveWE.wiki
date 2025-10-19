@@ -21,9 +21,8 @@ And then units times a variable sized block with minimum size of 111 bytes:
 		char[4]		skin_id
         }
 	int8		flags
-	int32		player number
-	int8 		unknown
-	int8 		unknown
+	int16		player number
+	int32 		flags
 	int32		health
 	int32		mana
 	int32		item_table_pointer
@@ -98,16 +97,14 @@ The scale of the places unit/item.
 
 	int8		flags
 
-> 0 = Invisible and non-solid tree  
-> 1 = Visible but non-solid tree  
-> 2 = Normal tree (visible and solid)  
+> 0x02 - always set to 1, by comparing to war3map.doo file definition, it should be "not used in script", but it never gets set to 0  
+> 0x04 - fixedZ which the editor can never set to true, but manipulating this bit to 1 does cause the editor to apply fixedZ presenting, which doesn't carry over to the game...  
 
-	int32		player number
+	int16		player number
 The owner of the unit. This is 0 indexed so player 0 is Red.
 
-	int8 		unknown
-	int8 		unknown
-These two bytes are completely unknown.
+	int32		unit flags
+> 0x01 - is uprooted, no I'm not joking, it's only 1 bit in these 4 bytes that's being used.
 
 	int32		health
 	int32		mana
