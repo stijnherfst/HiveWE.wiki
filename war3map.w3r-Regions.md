@@ -1,20 +1,47 @@
+# Format
+```rs
+i32	version
+i32	region_count
+for region in region_count {
+	f32		left
+	f32		bottom
+	f32		right
+	f32		top
+	string	name
+	i32		creation_number
+	u8[4]	weather_effect_id 
+	string	ambient_sound
+	u8[4]	region_color
+}
 ```
-Header:
-int: version = 5
-int: number "n" of region definition structures*
 
-Data:
-"n" times a region definition structure
 
-Region Definition Structures:
-float: left
-float: bottom
-float: right
-float: top
-String: region name
-int: Region index number (creation number)
-char[4]: weather effect ID (ex.: "RLlr" for "Rain Lordaeron Light Rain")
+# Explanation
+```rs
+i32	version
+```
+Currently 5. Not much is known about other versions
+```rs
+i32	region_count
+for region in region_count {
+	f32		left
+	f32		bottom
+	f32		right
+	f32		top
+	string	name
+	i32		creation_number
+	u8[4]	weather_effect_id 
+```
+(ex.: "RLlr" for "Rain Lordaeron Light Rain")
    If all the chars are set to 0, then weather effect is disabled.
-String: ambient sound (a sound ID name defined in the w3s file like "gg_snd_HumanGlueScreenLoop1")
-bytes[4]: region color (used by the World Editor) (BB GG RR AA)
+```rs
+	string	ambient_sound
+```
+(a sound ID name defined in the w3s file like "gg_snd_HumanGlueScreenLoop1")
+```rs
+	u8[4]	region_color
+```
+(used by the World Editor) (BB GG RR AA)
+```rs
+}
 ```
