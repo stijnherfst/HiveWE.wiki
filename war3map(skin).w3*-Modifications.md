@@ -9,7 +9,7 @@ and are probably used to store "netsafe" fields, since these new files aren't in
 # Format
 	uint32		format_version
 
-The following structure 2 times.
+The following structure 1 or 2 times (must check if EOF)
 
 	uint32		object_count
 
