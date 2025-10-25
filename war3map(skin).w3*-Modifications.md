@@ -133,12 +133,12 @@ This is either 0, or equal to the original object ID or equal to the new object 
 		}
 	}
 
-| Extension | Object Type   | Object IDs                 | Mod IDs                                          | Optional Ints |
-|-----------|---------------|----------------------------|--------------------------------------------------|---------------|
-| .w3u      | Units         | Units\UnitData.slk         | Units\UnitMetaData.slk                           | No            |
-| .w3t      | Items         | Units\ItemData.slk         | Units\UnitMetaData.slk (where useItem = 1)       | No            |
-| .w3b      | Destructables | Units\DestructableData.slk | Units\DestructableMetaData.slk                   | No            |
-| .w3d      | Doodads       | Doodads\Doodads.slk        | Doodads\DoodadMetaData.slk                       | Yes           |
-| .w3a      | Abilities     | Units\AbilityData.slk      | Units\AbilityMetaData.slk                        | Yes           |
-| .w3h      | Buffs         | Units\AbilityBuffData.slk  | Units\AbilityBuffMetaData.slk                    | No            |
-| .w3q      | Upgrades      | Units\UpgradeData.slk      | Units\UpgradeMetaData.slk                        | Yes           |
+| Extension | Object Type   | Object IDs                 | Mod IDs                                          | Optional Ints     |
+|-----------|---------------|----------------------------|--------------------------------------------------|-------------------|
+| .w3u      | Units         | Units\UnitData.slk         | Units\UnitMetaData.slk                           | No                |
+| .w3t      | Items         | Units\ItemData.slk         | Units\UnitMetaData.slk (where useItem = 1)       | No                |
+| .w3b      | Destructables | Units\DestructableData.slk | Units\DestructableMetaData.slk                   | No                |
+| .w3d      | Doodads       | Doodads\Doodads.slk        | Doodads\DoodadMetaData.slk                       | format_version > 0|
+| .w3a      | Abilities     | Units\AbilityData.slk      | Units\AbilityMetaData.slk                        | Yes               |
+| .w3h      | Buffs         | Units\AbilityBuffData.slk  | Units\AbilityBuffMetaData.slk                    | No                |
+| .w3q      | Upgrades      | Units\UpgradeData.slk      | Units\UpgradeMetaData.slk                        | Yes               |
