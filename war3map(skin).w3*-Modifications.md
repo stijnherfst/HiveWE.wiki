@@ -48,7 +48,9 @@ The following structure 1 or 2 times (must check if EOF)
 					c_string	value
 				}
 
-				char[4]		end_token
+				if format_version > 0 {
+					char[4]		end_token
+				}
 			}
 		}
 	}
@@ -125,7 +127,9 @@ In reality this is only used in the ability file for values that are originally 
 					c_string	value
 				}
 
-				char[4]		end_token
+				if format_version > 0 {
+					char[4]		end_token
+				}
 
 This is either 0, or equal to the original object ID or equal to the new object ID of the current object. When reading files you can use this to check if the format is correct, when writing a file you should use the new object ID of the current object here. From testing I have concluded that this field is not really used in the World Editor or the game so you can safely set it to 0.
 
