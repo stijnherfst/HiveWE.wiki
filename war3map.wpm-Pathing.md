@@ -57,7 +57,7 @@ The color of the pathing map in the editor is determined as such:
 	int b = buildable ? 0 : 255;
 
 # Harvestable pathing type
-Also called `PATHING_TYPE_PEONHARVESTPATHING` in the game, this pathing type determines where workers are allowed to walk while carrying gold or lumber. 
+Also called `PATHING_TYPE_PEONHARVESTPATHING` in the game, this pathing type determines where workers are allowed to walk while carrying gold or lumber as part of the `resumeharvesting` order. 
 
 ![One Width Pathing Routes](https://i.imgur.com/VYPiwpm.jpeg)
 By setting PATHING_TYPE_PEONHARVESTPATHING to `false` on the dark grass, we are forcing the peasants to carry resources along the blue path, despite being able to walk normally over it. 
