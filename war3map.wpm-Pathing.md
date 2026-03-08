@@ -31,7 +31,7 @@ Holds information about the pathability of the tile. Each bit is a boolean for a
 0x02: 1=no walk, 0=walk ok  
 0x04: 1=no fly, 0=fly ok  
 0x08: 1=no build, 0=build ok  
-0x10: 0 (unused)  
+0x10: 1=harvestable, 0=not harvestable   
 0x20: 1=blight, 0=normal  
 0x40: 1=no water, 0=water  
 0x80: 1=no amphibious, 0= amphibious ok  
@@ -45,6 +45,7 @@ Extracting the relevant information is relatively simple:
 	walkable =	!(byte & 0b00000010);
 	flyable = 	!(byte & 0b00000100);
 	buildable = 	!(byte & 0b00001000);
+	harvestable = 	!(byte & 0b00010000);
 	blight = 	!(byte & 0b00100000);
 	water = 	!(byte & 0b01000000);
 	amphibious = 	!(byte & 0b10000000);
@@ -54,6 +55,12 @@ The color of the pathing map in the editor is determined as such:
 	int r = walkable ? 0 : 255;
 	int g = flyable ? 0 : 255;
 	int b = buildable ? 0 : 255;
+
+# Harvestable pathing type
+Also called `PATHING_TYPE_PEONHARVESTPATHING` in the game, this pathing type determines where workers are allowed to walk while carrying gold or lumber. 
+
+![One Width Pathing Routes](https://i.imgur.com/VYPiwpm.jpeg)
+By setting PATHING_TYPE_PEONHARVESTPATHING to false on the dark grass, we are forcing the peasants to carry resources along the blue path, despite being able to walk normally over it. 
 
 # Bugs and Oddities
 
