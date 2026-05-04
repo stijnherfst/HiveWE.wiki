@@ -87,3 +87,42 @@ A texture used for the reflective and shiny stuff when the ORM texture has metal
 # Open Questions
 - Does lighting apply to transparent layers?
 - Does the editor always play the stand animation and does it loop it even when it's set to non_looping
+
+# HiveWE rendering implementation
+The most basic rendering of MDXs is doing something like
+```cpp
+for each model in models {
+  for each geoset in model.geosets {
+    for each layer in geoset.layer {
+      glDrawElements()
+    }
+  }
+}
+```
+So if you have 2000 identical models (e.g. trees) with 5 layers then you would have 5 * 2000 = 10.000 draw calls.
+Doing that is slow because the GPU driver has to do a lot of work on each draw call and the driver runs on the CPU. While it is doing CPU work your GPU is essentially doing nothing. That's time it instead could have been rendering.
+Now we were already doing instancing per unique geoset layer. That's when instead of a draw call per geoset per layer, we do something like
+ ```cpp
+unique_models = models.deduplicate()
+for each model in unique_models {
+  for each geoset in model.geosets {
+    for each layer in geoset.layer {
+      // Draw the layer for 2000 models at once
+      glDrawElementsInstanced()
+    }
+  }
+}
+```
+So now with 2000 identical models (e.g. trees) with 5 layers we only do 5 draw calls!
+Except that of course you have many different units/doodads/destructibles/whatnot in your map so if you have 3000 unique models with 5 layers each we are still doing 15.000 draw calls.
+
+
+So the next improvement is using `glMultiDrawElementsIndirect`. It allows us to send a list of commands and internally it is basically doing a `for each draw_call` but because it is inside the driver it can do some smart stuff so the CPU driver overhead is lower.
+One limiting factor is that we can't willy nilly do one `glMultiDrawElementsIndirect` for everything because there is some state that it doesn't allow us to set inside of it. E.g. how transparent pixels should blend, whether to cull backfaces, whether to do a depth test.
+So we create a list of draw calls, sort them so that the ones with identical state are together and then do a couple `glMultiDrawElementsIndirect` draw calls. Setting the required state before each of them.
+This reduces the total number of draw calls on my test map from 7330 to 1387, which is a massive reduction. We can potentially reduce that more but it is complex
+
+There are only 6 draw calls for opaque meshes (non-transparent), 
+but the remaining 1381 draw calls are for transparent meshes because you have to draw them in the right order so the blending of transparent pixels looks right.
+Right now it sorts the transparent meshes on distance to the camera and then groups them based on the required draw state. This does lead to more draw calls than strictly necessary because transparent meshes that don't overlap don't need to be ordered. It could probably be maybe 100 draw calls.
+To do that, we would have to write some way to know which transparent meshes **do** need to be strictly ordered. It's a bit more involved though, and rendering performance might right now already be good enough for even the biggest WC3 maps
