@@ -20,7 +20,17 @@ for camera in camera_count {
         f32 local_roll
     }
 
+    if version >= 3 {
+        f32 dof_distance
+        f32 dof_scale
+        f32 dof_absolute_z
+    }
+
     string  name
+
+    if version >= 3 {
+        i32 free_camera
+    }
 }
 ```
 
@@ -29,4 +39,4 @@ for camera in camera_count {
 ```rs
 i32 version
 ```
-Currently 2. Not much is known about other versions
+Currently 3. Not much is known about other versions
