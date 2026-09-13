@@ -29,6 +29,10 @@ for region in region_count {
     if version >= 5 {
         u8[4]   region_color
     }
+    if version >= 7 {
+        i32   block_camera
+        i32   alpha_tile_minimap_color
+    }
 }
 ```
 
@@ -77,6 +81,10 @@ If all the chars are set to 0, then weather effect is disabled.
 ```
 (used by the World Editor) (BB GG RR AA)
 ```rs
+    }
+    if version >= 7 {
+        i32   block_camera
+        i32   alpha_tile_minimap_color
     }
 }
 ```
