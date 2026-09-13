@@ -23,12 +23,29 @@ And then doodads_count doodad structures of variable length (usually 50 bytes).
 	if (game_version >= 1.32) {
 		char[4]		skin_id
 	}
+
+	if (version >= 13) {
+		uint32		group_id
+	}
+
 	uint8		flags
 	uint8		life
 	uint32		item_table_pointer
 	uint32		item_sets_count
 	ItemSet[]	item_sets
+
+	if (version >= 13) {
+		uint32		unknown // always UINTMAX
+	}
+
 	uint32		world_editor_id
+
+	if (version >= 13) {
+		float		roll
+		float 		pitch
+		uint32		light_count
+		DoodadLight[]	light
+	}
 
 The above structure is variable in length due to the ItemSets which are repeated item_sets_count and look like this:
 
@@ -37,6 +54,18 @@ The above structure is variable in length due to the ItemSets which are repeated
 	uint32		item_chance
 
 Where item_id and chance are repeated sets_count times.
+
+DoodadLight structure is as follows:
+
+	uint32		light_index
+	uint32		isShadowCasting
+	uint8[4]	color // in BBGGRRAA format
+	float		intensity
+	float		shadow_casting_start
+	float		shadow_casting_end
+	float		quadratic_falloff
+	float		linear_falloff
+	float		damping
 
 > Anything to do with item sets is not present in file version 7
 
